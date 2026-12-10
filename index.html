@@ -11,7 +11,11 @@
 </head>
 <body data-screen="creator">
 <div id="stage"></div>
-<div id="boot"><div class="btitle">أكاديمية النينجا</div><div class="bring"><i></i></div><div class="btip">بنجهّز القرية…</div></div>
+<div id="boot">
+  <div class="btitle">أكاديمية النينجا</div>
+  <div class="bprog"><i style="width:6%"></i></div>
+  <div class="brow"><span class="bpct">6%</span><span class="btip">بنحمّل اللعبة…</span></div>
+</div>
 <div id="rot"><div class="rotin"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#35d06a" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10 5.5h4"/></svg><div>لف الموبايل بالعرض<br><span>عشان تشوف اللعبة صح</span></div></div></div>
 <div class="vignette"></div>
 <div class="grain"></div>
@@ -234,11 +238,11 @@
   <!-- jutsu sheet -->
   <div id="jutsuSheet" class="sheet-panel tall">
     <div class="handle"></div>
-    <div class="row"><div style="flex:1"><div class="ptitle">الجتسو</div><div class="psub">من معلّم أو من سكرول في القرية</div></div>
+    <div class="row"><div style="flex:1"><div class="ptitle">الجتسو</div><div class="psub">اضغط على أي جتسو جاهز عشان تستخدمه</div></div>
       <button class="xbtn" data-close>✕</button></div>
     <div class="tabs">
-      <button class="tabj on" data-tabj="teacher">من المعلمين</button>
-      <button class="tabj" data-tabj="scroll">من السكرولات</button>
+      <button class="tabj on" data-tabj="teacher">جاهزة للاستخدام</button>
+      <button class="tabj" data-tabj="scroll">لسه بتتعلم</button>
     </div>
     <div id="jTeacherWrap"><div id="jTeacher" class="jlist"></div></div>
     <div id="jScrollWrap" style="display:none"><div id="jScroll" class="jlist"></div></div>
@@ -247,6 +251,11 @@
   <div id="toast" class="toast"></div>
 </div>
 
+<script>
+window.__errs = [];
+addEventListener('error', (e) => { try { window.__errs.push((e.message || '') + ' @' + (e.lineno || 0)); } catch (_) {} });
+addEventListener('unhandledrejection', (e) => { try { window.__errs.push('reject: ' + (e.reason && e.reason.message || e.reason)); } catch (_) {} });
+</script>
 <script src="game.js"></script>
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
