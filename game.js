@@ -25920,7 +25920,7 @@
     const HEAD_Y = 0.108;
     const R = 0.104;
     const shell = new Mesh(
-      new SphereGeometry(R * 1.03, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.74),
+      new SphereGeometry(R * 1, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.7),
       mats[0]
     );
     shell.position.y = HEAD_Y + 4e-3;
@@ -25941,35 +25941,36 @@
       const p1 = start.clone().addScaledVector(d1, len * 0.45);
       const p2 = p1.clone().addScaledVector(d2, len * 0.35);
       const p3 = p2.clone().addScaledVector(d2.clone().addScaledVector(up, 0.12).normalize(), len * 0.28);
-      const geo = lockGeometry([p0, p1, p2, p3], width, width * 0.16, width * 0.62, width * 0.08);
+      const geo = lockGeometry([p0, p1, p2, p3], width, width * 0.07, width * 0.62, width * 0.05);
       const m = new Mesh(geo, mats[matIdx % mats.length]);
       m.castShadow = true;
       g.add(m);
-      const root = new Mesh(new SphereGeometry(width * 0.2, 8, 6), mats[(matIdx + 1) % mats.length]);
+      const root = new Mesh(new SphereGeometry(width * 0.17, 8, 6), mats[(matIdx + 1) % mats.length]);
       root.position.copy(start).addScaledVector(out, width * 0.1);
       root.scale.set(1, 0.85, 1);
       g.add(root);
     };
     const crownRows = [
-      { el: 1.06, count: 5, len: 0.17, w: 0.22, lift: 0.14, sweep: 2, side: 0.2 },
-      { el: 0.86, count: 5, len: 0.18, w: 0.23, lift: 0.06, sweep: 2.3, side: 0.28 },
-      { el: 0.62, count: 5, len: 0.18, w: 0.23, lift: 0, sweep: 2.5, side: 0.32 }
+      { el: 1.16, count: 9, len: 0.2, w: 0.085, lift: 0.34, sweep: 1.7, side: 0.16 },
+      { el: 0.95, count: 9, len: 0.19, w: 0.088, lift: 0.22, sweep: 2, side: 0.22 },
+      { el: 0.72, count: 8, len: 0.17, w: 0.086, lift: 0.1, sweep: 2.2, side: 0.26 },
+      { el: 0.48, count: 7, len: 0.14, w: 0.082, lift: 0.02, sweep: 2.3, side: 0.28 }
     ];
     crownRows.forEach((row, ri) => {
       for (let i = 0; i < row.count; i++) {
-        const az = -Math.PI + i / row.count * Math.PI * 2 + (ri % 2 ? 0.28 : 0) + (rand() - 0.5) * 0.16;
-        const el2 = row.el + (rand() - 0.5) * 0.1;
-        const len = row.len * scale * (0.9 + rand() * 0.25);
+        const az = -Math.PI + i / row.count * Math.PI * 2 + (ri % 2 ? 0.22 : 0) + (rand() - 0.5) * 0.2;
+        const el2 = row.el + (rand() - 0.5) * 0.12;
+        const len = row.len * scale * (0.85 + rand() * 0.45);
         addLock(
           az,
           el2,
           len,
-          row.w * (0.9 + rand() * 0.2),
-          row.lift + (rand() - 0.5) * 0.12,
-          row.sweep + (rand() - 0.5) * 0.18,
+          row.w * (0.85 + rand() * 0.3),
+          row.lift + (rand() - 0.5) * 0.2,
+          row.sweep + (rand() - 0.5) * 0.3,
           row.side,
           ri + i,
-          0.35 + rand() * 0.2
+          0.3 + rand() * 0.3
         );
       }
     });
