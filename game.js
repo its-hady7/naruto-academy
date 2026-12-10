@@ -26013,6 +26013,72 @@
     return g;
   }
 
+  // src/vrm-head.js
+  var HEAD_PART = /face|eye|brow|mouth|lash|teeth|tongue/i;
+  function transplantHead(rig, donorVrm, opts = {}) {
+    const headDst = rig.bones["J_Bip_C_Head"];
+    const neckDst = rig.bones["J_Bip_C_Neck"];
+    if (!headDst || !neckDst || !donorVrm) return null;
+    const scene = donorVrm.scene;
+    const headSrc = scene.getObjectByName("J_Bip_C_Head");
+    const neckSrc = scene.getObjectByName("J_Bip_C_Neck");
+    if (!headSrc || !neckSrc) return null;
+    rig.root.updateMatrixWorld(true);
+    scene.updateMatrixWorld(true);
+    const headPart = (o) => {
+      if (!o.isMesh) return false;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      const names = [o.name || ""].concat(mats.map((m) => m && m.name || ""));
+      return names.some((n) => HEAD_PART.test(n));
+    };
+    let kept = 0;
+    scene.traverse((o) => {
+      if (!o.isMesh) return;
+      if (headPart(o)) {
+        kept++;
+        o.frustumCulled = false;
+      } else o.visible = false;
+    });
+    if (!kept) return null;
+    const pHeadSrc = headSrc.getWorldPosition(new Vector3());
+    const pNeckSrc = neckSrc.getWorldPosition(new Vector3());
+    const pHeadDst = headDst.getWorldPosition(new Vector3());
+    const pNeckDst = neckDst.getWorldPosition(new Vector3());
+    const srcSpan = pHeadSrc.y - pNeckSrc.y;
+    const dstSpan = pHeadDst.y - pNeckDst.y;
+    const s = srcSpan > 1e-4 ? dstSpan / srcSpan * (opts.scale || 1) : 1;
+    const world = new Matrix4().makeTranslation(pNeckDst.x, pNeckDst.y, pNeckDst.z).multiply(new Matrix4().makeScale(s, s, s)).multiply(new Matrix4().makeTranslation(-pNeckSrc.x, -pNeckSrc.y, -pNeckSrc.z));
+    const orig = scene.matrix.clone();
+    world.multiply(orig);
+    const nudge = new Matrix4().makeTranslation(opts.offsetX || 0, opts.offsetY || 0, opts.offsetZ || 0);
+    world.premultiply(nudge);
+    const local = new Matrix4().copy(headDst.matrixWorld).invert().multiply(world);
+    scene.matrixAutoUpdate = false;
+    scene.matrix.copy(local);
+    headDst.add(scene);
+    scene.updateMatrixWorld(true);
+    return { scale: s, meshes: kept };
+  }
+  function hideHostHead(root, overlays = []) {
+    const hidden = [];
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      const names = [o.name || ""].concat(mats.map((m) => m && m.name || ""));
+      if (names.some((n) => /face|eye|brow|mouth|lash/i.test(n)) && !o.userData.isOutline) {
+        o.visible = false;
+        hidden.push(o);
+      }
+    });
+    overlays.forEach((o) => {
+      if (o.userData.group === "Face_00_SKIN") {
+        o.visible = false;
+        hidden.push(o);
+      }
+    });
+    return hidden;
+  }
+
   // src/vrm-clothes.js
   var COLORS = {
     Tops: 15698463,
@@ -35957,37 +36023,38 @@
   var faceKey = (params.get("face") || "").toLowerCase();
   var faceSrc = { g: "./assets/AvatarSample_G.vrm", f: "./assets/AvatarSample_F.vrm" }[faceKey];
   var faceSrcPromise = faceSrc ? loadVrm(faceSrc).catch(() => null) : null;
-  function swapFace(rig) {
-    if (!faceSrcPromise) return;
-    faceSrcPromise.then((src) => {
-      if (!src) return;
-      src.scene.updateMatrixWorld(true);
-      const matNames = (o) => (Array.isArray(o.material) ? o.material : [o.material]).map((m) => m && m.name || "");
-      const isFace = (o) => o.isMesh && (o.name.toLowerCase().indexOf("face") === 0 || matNames(o).some((n) => n.indexOf("EyeIris") !== -1 || n.indexOf("FaceMouth") !== -1));
-      const headSrc = src.scene.getObjectByName("J_Bip_C_Head");
-      let faceMesh = null;
-      src.scene.traverse((o) => {
-        if (!faceMesh && isFace(o)) faceMesh = o;
-      });
-      const headDst = rig.bones["J_Bip_C_Head"];
-      if (!headSrc || !faceMesh || !headDst) return;
-      const rel = new Matrix4().copy(headSrc.matrixWorld).invert().multiply(faceMesh.matrixWorld);
-      rig.root.traverse((o) => {
-        if (isFace(o)) o.visible = false;
-      });
-      const face = new Mesh(faceMesh.geometry, faceMesh.material);
-      face.matrixAutoUpdate = false;
-      face.matrix.copy(rel).scale(new Vector3(1.12, 1.12, 1.12));
-      face.frustumCulled = false;
-      face.renderOrder = 1;
-      headDst.add(face);
-    });
-  }
   function hideBoot() {
     const b = document.getElementById("boot");
     if (!b) return;
     b.classList.add("off");
     setTimeout(() => b.remove(), 500);
+  }
+  function swapFace(rig, overlays) {
+    if (!faceSrcPromise) return;
+    faceSrcPromise.then((src) => {
+      if (!src) return;
+      hideHostHead(rig.root, overlays || []);
+      const info = transplantHead(rig, src, { scale: 1.06 });
+      if (!info) {
+        window.__headDbg = "transplant returned null";
+        return;
+      }
+      const vis = [];
+      src.scene.traverse((o) => {
+        if (o.isMesh && o.visible) vis.push(o);
+      });
+      window.__headMeshes = vis;
+      setTimeout(() => {
+        const box2 = new Box3().setFromObject(src.scene);
+        const hp = rig.bones["J_Bip_C_Head"].getWorldPosition(new Vector3());
+        window.__headDbg = {
+          scale: +info.scale.toFixed(3),
+          meshes: info.meshes,
+          head: hp.toArray().map((n) => +n.toFixed(3)),
+          donorBox: box2.min.toArray().concat(box2.max.toArray()).map((n) => +n.toFixed(3))
+        };
+      }, 1200);
+    });
   }
   preloadBase(MODEL_FILES[modelKey] || MODEL_FILES.male).then(() => setTimeout(hideBoot, 550)).catch((e) => {
     console.warn("avatar base failed", e);
@@ -36132,6 +36199,7 @@
     let foeRig = null;
     onBase(() => {
       rig = makeAvatar({ hair: 15910205, tops: 14712085, bottoms: 1778224, shoes: 2369069, iris: 4161488, skin: 14855044 });
+      window.__rig = rig;
       if (rig) {
         rig.root.scale.setScalar(1);
         avatar.add(rig.root);
@@ -36144,10 +36212,10 @@
         rig.root.traverse((o) => {
           if (o.isMesh && o.material && (o.material.name || "").includes("Accessory")) o.visible = false;
         });
-        addOutfitOverlay(rig.root, { push: 0.013 });
+        const overlays = addOutfitOverlay(rig.root, { push: 0.013 });
         addOutfitDetails(avatar, rig.bones);
         addJacket(avatar, rig.bones);
-        swapFace(rig);
+        swapFace(rig, overlays);
         const em = state2.vrm && state2.vrm.expressionManager;
         if (em) {
           ["blink", "blinkLeft", "blinkRight", "relaxed", "happy", "sad", "angry", "surprised"].forEach((n) => {
@@ -36770,7 +36838,7 @@
     requestAnimationFrame(frame);
   }
   function boot() {
-    const hash = (location.hash || "#field").replace("#", "");
+    const hash = (location.hash || "#village").replace("#", "");
     const [screen, ...rest] = hash.split(":");
     setupUi();
     setupJoystick();
