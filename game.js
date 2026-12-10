@@ -37174,6 +37174,7 @@
   }
   window.addEventListener("resize", resize);
   function frame() {
+    window.__frames = (window.__frames || 0) + 1;
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.getElapsedTime();
     if (current) {
@@ -37205,6 +37206,8 @@
       save();
     };
     window.__cast = (id) => castJutsu(id);
+    window.__ints = () => current && current.world && current.world.interactables ? current.world.interactables.map((i) => [i.id, i.label]) : [];
+    window.__near = () => near ? near.id : null;
     window.__colliders = () => current && current.world ? current.world.colliders : [];
     if (/nohud/.test(hash)) document.body.dataset.hud = "off";
     resize();
