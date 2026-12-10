@@ -24523,6 +24523,17 @@
   // src/cast.js
   var CAST = [
     {
+      id: "hokage",
+      name: "\u0647\u064A\u0631\u0648\u0632\u0646 \u0633\u0627\u0631\u0627\u062A\u0648\u0628\u064A",
+      role: "\u0627\u0644\u0647\u0648\u0643\u0627\u062C\u064A \u0627\u0644\u062B\u0627\u0644\u062B",
+      short: "\u0627\u0644\u0647\u0648\u0643\u0627\u062C\u064A",
+      look: { hair: "white", hairStyle: "short", outfit: "red", skin: "light", headband: false },
+      pos: [3.4, -8.4],
+      face: -0.4,
+      line: "\u0627\u0644\u0645\u0647\u0645\u0627\u062A \u0645\u0634 \u0634\u063A\u0644\u0629\u060C \u062F\u064A \u062E\u062F\u0645\u0629 \u0644\u0644\u0642\u0631\u064A\u0629. \u0627\u0628\u062F\u0623 \u0628\u0627\u0644\u0640 D\u060C \u0648\u0644\u0645\u0627 \u062A\u062B\u0628\u062A \u0646\u0641\u0633\u0643 \u0647\u0641\u062A\u062D\u0644\u0643 \u0627\u0644\u0640 C.",
+      teaches: []
+    },
+    {
       id: "iruka",
       name: "\u0625\u064A\u0631\u0648\u0643\u0627 \u0623\u0648\u0645\u064A\u0646\u0648",
       role: "\u0645\u0639\u0644\u0651\u0645 \u0627\u0644\u0623\u0643\u0627\u062F\u064A\u0645\u064A\u0629",
@@ -25382,7 +25393,6 @@
       });
     });
     interactables.push({ id: "academy", kind: "place", pos: new Vector3(-9.2, 0, -8.6), radius: 3.2, label: "\u0627\u062F\u062E\u0644 \u0627\u0644\u0623\u0643\u0627\u062F\u064A\u0645\u064A\u0629" });
-    interactables.push({ id: "hokage", kind: "place", pos: new Vector3(13.5, 0, -10), radius: 3.6, label: "\u0627\u062F\u062E\u0644 \u0645\u0643\u062A\u0628 \u0627\u0644\u0647\u0648\u0643\u0627\u062C\u064A" });
     interactables.push({ id: "training", kind: "place", pos: new Vector3(14.5, 0, 5), radius: 4, label: "\u0633\u0627\u062D\u0629 \u0627\u0644\u062A\u062F\u0631\u064A\u0628" });
     interactables.push({ id: "shop", kind: "place", pos: new Vector3(7.4, 0, -1.2), radius: 2.8, label: "\u0627\u0644\u0633\u0648\u0642" });
     return { colliders, villagers, castNpcs, interactables };
@@ -36092,6 +36102,7 @@
     learned: {},
     training: {},
     missions: [],
+    activeMission: null,
     tod: 0.32
   };
   var state2 = { ...defaults };
@@ -36360,6 +36371,14 @@
     const lights = baseLights(scene, { key: 16774358, keyIntensity: 2.7 });
     clouds(scene, 12);
     const world = buildVillage(scene);
+    if (state2.activeMission) {
+      setTimeout(() => {
+        spawnMissionMarker(state2.activeMission.target);
+        setObjective(`\u0645\u0647\u0645\u0629 D \xB7 ${state2.activeMission.title} \u2014 ${state2.activeMission.place}`);
+      }, 0);
+    } else {
+      setTimeout(() => setObjective(""), 0);
+    }
     const avatar = new Group();
     avatar.position.set(0, 0, 9);
     avatar.rotation.y = Math.PI;
@@ -36421,6 +36440,11 @@
         camera.position.lerp(desired, 1 - Math.exp(-dt * 4));
         camera.lookAt(player.pos.x + fx * 3.6, 1.5, player.pos.z + fz * 3.6);
         updateVillagers(world.villagers, dt, t, player.pos);
+        if (missionMarker) {
+          missionMarker.userData.ring.scale.setScalar(1 + Math.sin(t * 3) * 0.07);
+          missionMarker.userData.core.position.y = 1.35 + Math.sin(t * 2.2) * 0.12;
+        }
+        tickMission();
         world.castNpcs.forEach((n) => {
           if (!n.parts) return;
           castIdle(n.spec.id, n.parts, t + n.spec.pos[0]);
@@ -36512,6 +36536,10 @@
     else openPlace(near.id);
   }
   function openNpc(id) {
+    if (id === "hokage") {
+      openHokageBoard();
+      return;
+    }
     const spec = CAST.find((c) => c.id === id);
     if (!spec) return;
     el("npcName").textContent = spec.name;
@@ -36566,16 +36594,7 @@
   }
   function openPlace(id) {
     if (id === "hokage") {
-      el("missionList").innerHTML = MISSIONS.map((m) => {
-        const locked = m.rank === "C" && state2.level < 5;
-        return `<div class="mrow ${locked ? "locked" : ""}">
-        <div class="mrank">${m.rank}</div>
-        <div class="jmain"><div class="jname">${m.title}</div>
-          <div class="jmeta">${m.place} \xB7 ${toAr(m.ryo)} \u0631\u064A\u0648 \xB7 ${toAr(m.xp)} \u062E\u0628\u0631\u0629</div></div>
-        <div class="jcost">${locked ? `\u0645\u062D\u062A\u0627\u062C \u0645\u0633\u062A\u0648\u0649 ${toAr(5)}` : "\u0627\u0642\u0628\u0644"}</div>
-      </div>`;
-      }).join("");
-      showSheet("hokageSheet");
+      openHokageBoard();
       return;
     }
     if (id === "academy") {
@@ -36594,10 +36613,112 @@
       showSheet("shopSheet");
     }
   }
+  function openHokageBoard() {
+    renderMissionBoard();
+    showSheet("hokageSheet");
+  }
+  function renderMissionBoard() {
+    const box2 = el("missionList");
+    if (!box2) return;
+    const active = state2.activeMission;
+    box2.innerHTML = MISSIONS.map((m, i) => {
+      const locked = m.rank === "C" && state2.level < 5;
+      const running = active && active.i === i;
+      const done = (state2.missions || []).includes(i);
+      return `<div class="mrow ${locked ? "locked" : ""} ${running ? "running" : ""}" data-mi="${locked ? "" : i}">
+      <div class="mrank">${m.rank}</div>
+      <div class="jmain"><div class="jname">${m.title}</div>
+        <div class="jmeta">${m.place} \xB7 ${toAr(m.ryo)} \u0631\u064A\u0648 \xB7 ${toAr(m.xp)} \u062E\u0628\u0631\u0629</div></div>
+      <div class="jcost">${locked ? `\u0645\u062D\u062A\u0627\u062C \u0645\u0633\u062A\u0648\u0649 ${toAr(5)}` : running ? "\u0634\u063A\u0627\u0644\u0629" : done ? "\u062E\u0644\u0635\u062A\u0647\u0627" : "\u0627\u0642\u0628\u0644"}</div>
+    </div>`;
+    }).join("");
+    box2.querySelectorAll(".mrow[data-mi]").forEach((row) => {
+      const i = parseInt(row.dataset.mi, 10);
+      if (!isNaN(i)) row.addEventListener("click", () => acceptMission(i));
+    });
+  }
+  function setObjective(txt) {
+    const chip = el("objective");
+    if (!chip) return;
+    const t = el("objectiveText");
+    if (t) t.textContent = txt || "";
+    chip.classList.toggle("on", !!txt);
+  }
+  var missionMarker = null;
+  function clearMissionMarker() {
+    if (missionMarker && current && current.scene) current.scene.remove(missionMarker);
+    missionMarker = null;
+  }
+  function spawnMissionMarker(target) {
+    clearMissionMarker();
+    if (!current || !current.scene || !target) return;
+    const g = new Group();
+    g.position.set(target[0], 0, target[1]);
+    const ring = new Mesh(
+      new TorusGeometry(1.15, 0.075, 10, 44),
+      new MeshBasicMaterial({ color: 16747039 })
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = 0.07;
+    g.add(ring);
+    const beam = new Mesh(
+      new CylinderGeometry(0.5, 0.5, 7, 20, 1, true),
+      new MeshBasicMaterial({ color: 16761963, transparent: true, opacity: 0.2, side: DoubleSide, depthWrite: false })
+    );
+    beam.position.y = 3.5;
+    g.add(beam);
+    const core = new Mesh(
+      new SphereGeometry(0.17, 12, 10),
+      new MeshBasicMaterial({ color: 16770736 })
+    );
+    core.position.y = 1.35;
+    g.add(core);
+    g.userData.ring = ring;
+    g.userData.core = core;
+    current.scene.add(g);
+    missionMarker = g;
+  }
+  function acceptMission(i) {
+    const m = MISSIONS[i];
+    if (!m) return;
+    if (m.rank === "C" && state2.level < 5) {
+      toast(`\u0627\u0644\u0645\u0647\u0645\u0629 \u062F\u064A \u0645\u062D\u062A\u0627\u062C\u0629 \u0645\u0633\u062A\u0648\u0649 ${toAr(5)}`);
+      return;
+    }
+    if (state2.activeMission) {
+      toast("\u062E\u0644\u0635 \u0627\u0644\u0645\u0647\u0645\u0629 \u0627\u0644\u0644\u064A \u0641\u064A \u0625\u064A\u062F\u0643 \u0627\u0644\u0623\u0648\u0644");
+      return;
+    }
+    state2.activeMission = { i, title: m.title, place: m.place, target: m.target, ryo: m.ryo, xp: m.xp };
+    save();
+    spawnMissionMarker(m.target);
+    setObjective(`\u0645\u0647\u0645\u0629 ${m.rank} \xB7 ${m.title} \u2014 ${m.place}`);
+    closeSheets();
+    toast(`\u0642\u0628\u0644\u062A \u0627\u0644\u0645\u0647\u0645\u0629. \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u0628\u0631\u062A\u0642\u0627\u0644\u064A\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636`);
+    renderMissionBoard();
+  }
+  function tickMission() {
+    const a = state2.activeMission;
+    if (!a || !player || !a.target) return;
+    if (Math.hypot(a.target[0] - player.pos.x, a.target[1] - player.pos.z) < 2.6) completeMission();
+  }
+  function completeMission() {
+    const a = state2.activeMission;
+    if (!a) return;
+    state2.ryo += a.ryo;
+    state2.xp = Math.min(state2.xpMax, state2.xp + a.xp);
+    state2.missions = (state2.missions || []).concat(a.i);
+    state2.activeMission = null;
+    clearMissionMarker();
+    setObjective("");
+    save();
+    applyHud();
+    toast(`\u062E\u0644\u0635\u062A: ${a.title} \xB7 +${toAr(a.ryo)} \u0631\u064A\u0648 \xB7 +${toAr(a.xp)} \u062E\u0628\u0631\u0629`);
+  }
   var MISSIONS = [
-    { rank: "D", title: "\u062A\u0648\u0635\u064A\u0644 \u0631\u0633\u0627\u0644\u0629 \u0644\u0645\u0632\u0631\u0639\u0629 \u0633\u0627\u0633\u0643\u064A", place: "\u0637\u0631\u064A\u0642 \u0627\u0644\u0642\u0631\u064A\u0629", ryo: 350, xp: 120 },
-    { rank: "D", title: "\u062F\u0648\u0631\u064A\u0627\u062A \u0639\u0644\u0649 \u0633\u0648\u0631 \u0627\u0644\u0642\u0631\u064A\u0629", place: "\u0627\u0644\u0633\u0648\u0631 \u0627\u0644\u0634\u0631\u0642\u064A", ryo: 300, xp: 100 },
-    { rank: "D", title: "\u0644\u0645\u0651 \u0627\u0644\u0642\u0637\u0637 \u0627\u0644\u0636\u0627\u064A\u0639\u0629", place: "\u0627\u0644\u062D\u0648\u0627\u0631\u064A", ryo: 250, xp: 90 },
+    { rank: "D", title: "\u062A\u0648\u0635\u064A\u0644 \u0631\u0633\u0627\u0644\u0629 \u0644\u0645\u0632\u0631\u0639\u0629 \u0633\u0627\u0633\u0643\u064A", place: "\u0637\u0631\u064A\u0642 \u0627\u0644\u0642\u0631\u064A\u0629", ryo: 350, xp: 120, target: [1.6, 6.6] },
+    { rank: "D", title: "\u062F\u0648\u0631\u064A\u0627\u062A \u0639\u0644\u0649 \u0633\u0648\u0631 \u0627\u0644\u0642\u0631\u064A\u0629", place: "\u0627\u0644\u0633\u0648\u0631 \u0627\u0644\u0634\u0631\u0642\u064A", ryo: 300, xp: 100, target: [8.6, -8] },
+    { rank: "D", title: "\u0644\u0645\u0651 \u0627\u0644\u0642\u0637\u0637 \u0627\u0644\u0636\u0627\u064A\u0639\u0629", place: "\u0627\u0644\u062D\u0648\u0627\u0631\u064A", ryo: 250, xp: 90, target: [-8.4, 7] },
     { rank: "C", title: "\u062D\u0631\u0627\u0633\u0629 \u0642\u0627\u0641\u0644\u0629 \u062A\u062C\u0627\u0631\u064A\u0629", place: "\u0627\u0644\u0637\u0631\u064A\u0642 \u0627\u0644\u0635\u062D\u0631\u0627\u0648\u064A", ryo: 900, xp: 300 },
     { rank: "C", title: "\u062A\u0623\u0645\u064A\u0646 \u062C\u0633\u0631 \u0627\u0644\u0642\u0631\u064A\u0629", place: "\u0627\u0644\u0646\u0647\u0631", ryo: 1100, xp: 360 }
   ];
@@ -36844,6 +36965,13 @@
     setupJoystick();
     setScreen(screen === "field" ? "field" : screen === "village" ? "village" : "creator");
     window.__dbg = () => current && current.dbg ? current.dbg() : "no dbg";
+    window.__acceptMission = acceptMission;
+    window.__state = () => state2;
+    window.__playerPos = () => player ? [player.pos.x, player.pos.z] : null;
+    window.__tp = (x, z) => {
+      if (player) player.pos.set(x, 0, z);
+    };
+    window.__colliders = () => current && current.world ? current.world.colliders : [];
     if (/nohud/.test(hash)) document.body.dataset.hud = "off";
     resize();
     frame();

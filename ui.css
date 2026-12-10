@@ -221,3 +221,10 @@ body[data-hud="off"] .sheet,body[data-hud="off"] .appbar,body[data-hud="off"] .t
   #village .hud{padding-top:10px}
   body[data-screen="field"] #village .hud{padding-top:10px}
 }
+
+/* active mission chip */
+.objchip{position:absolute;top:118px;left:50%;transform:translateX(-50%) translateY(-6px);display:none;align-items:center;gap:8px;
+  background:rgba(18,14,8,.88);border:1px solid #5a3a12;border-radius:999px;padding:7px 14px;max-width:78%;
+  font-family:Cairo,sans-serif;font-size:11.5px;font-weight:700;color:#ffcf8a;z-index:60;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.objchip.on{display:flex}
+.objchip .odot{width:7px;height:7px;border-radius:50%;background:#ff8a1f;box-shadow:0 0 8px #ff8a1f;flex:none}
