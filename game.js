@@ -24662,7 +24662,7 @@
       pos: [7.6, -6.2],
       face: -2,
       line: "\u0627\u0644\u0644\u064A \u0628\u064A\u062A\u0639\u0644\u0645 \u0645\u0646 \u0643\u062A\u0627\u0628 \u0648\u0627\u062D\u062F \u0628\u064A\u0641\u0636\u0644 \u0646\u0633\u062E\u0629 \u0645\u0646 \u0627\u0644\u0643\u062A\u0627\u0628. \u0627\u0644\u0634\u0627\u0643\u0631\u0627 \u0628\u062A\u0627\u0639\u062A\u0643 \u0627\u0646\u062A.",
-      teaches: ["chakra_walk"]
+      teaches: ["chakra_walk", "chidori"]
     }
   ];
   var JUTSU = {
@@ -24670,6 +24670,7 @@
     kawari: { name: "\u0627\u0633\u062A\u0628\u062F\u0627\u0644", cost: 15, source: "teacher", teacher: "iruka", req: 4, power: 0, desc: "\u062A\u0633\u062A\u0628\u062F\u0644 \u0646\u0641\u0633\u0643 \u0628\u062C\u0630\u0639 \u0634\u062C\u0631\u0629 \u0648\u062A\u062A\u0641\u0627\u062F\u0649 \u0627\u0644\u0636\u0631\u0628\u0629." },
     leaf_whirlwind: { name: "\u0625\u0639\u0635\u0627\u0631 \u0627\u0644\u0648\u0631\u0642\u0629", cost: 20, source: "teacher", teacher: "lee", req: 3, power: 18, desc: "\u0636\u0631\u0628\u0629 \u0631\u062C\u0644 \u062F\u0648\u0651\u0627\u0631\u0629 \u0645\u0646 \u0627\u0644\u062A\u0627\u064A\u062C\u062A\u0633\u0648 \u0627\u0644\u062E\u0627\u0644\u0635." },
     chakra_walk: { name: "\u0627\u0644\u0645\u0634\u064A \u0639\u0644\u0649 \u0627\u0644\u0634\u062C\u0631", cost: 12, source: "teacher", teacher: "kakashi", req: 5, power: 0, desc: "\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u0634\u0627\u0643\u0631\u0627 \u0641\u064A \u0627\u0644\u0642\u062F\u0645\u064A\u0646 \u0648\u0627\u0644\u062A\u062D\u0631\u0643 \u0639\u0644\u0649 \u0623\u064A \u0633\u0637\u062D." },
+    chidori: { name: "\u0634\u064A\u062F\u0648\u0631\u064A", cost: 30, source: "teacher", teacher: "kakashi", req: 9, power: 40, fx: "bolt", desc: "\u0623\u0644\u0641 \u0637\u0627\u0626\u0631 \u0628\u064A\u0635\u064A\u062D \u0641\u064A \u0625\u064A\u062F\u0643. \u0628\u0631\u0642 \u0623\u0632\u0631\u0642 \u0641\u064A \u0643\u0641\u0643 \u0628\u064A\u062A\u0646\u0637\u0637 \u0639\u0644\u0649 \u0627\u0644\u0644\u064A \u0642\u062F\u0627\u0645\u0643." },
     bunshin: { name: "\u0646\u0633\u062E\u0629 \u0627\u0644\u0638\u0644", cost: 25, source: "scroll", place: "\u063A\u0627\u0628\u0629 \u0627\u0644\u062A\u062F\u0631\u064A\u0628", power: 22, desc: "\u0646\u0633\u062E\u0629 \u0645\u0646 \u0627\u0644\u0634\u0627\u0643\u0631\u0627 \u0628\u062A\u0636\u0631\u0628 \u0645\u0639\u0627\u0643. \u0627\u0644\u0633\u0643\u0631\u0648\u0644 \u0641\u064A \u0635\u0646\u062F\u0648\u0642 \u062A\u062D\u062A \u0627\u0644\u0634\u062C\u0631\u0629 \u0627\u0644\u0643\u0628\u064A\u0631\u0629." },
     chakra_sphere: { name: "\u0643\u0631\u0629 \u0627\u0644\u0634\u0627\u0643\u0631\u0627", cost: 25, source: "scroll", place: "\u0645\u0643\u062A\u0628\u0629 \u0627\u0644\u0623\u0643\u0627\u062F\u064A\u0645\u064A\u0629", power: 34, desc: "\u0634\u0627\u0643\u0631\u0627 \u0628\u062A\u0644\u0641 \u0641\u064A \u0625\u064A\u062F\u0643 \u0644\u062D\u062F \u0645\u0627 \u062A\u0628\u0642\u0649 \u0643\u0648\u0631\u0629. \u0627\u0644\u0633\u0643\u0631\u0648\u0644 \u0641\u064A \u0627\u0644\u0645\u0643\u062A\u0628\u0629." },
     fireball: { name: "\u0643\u0631\u0629 \u0627\u0644\u0644\u0647\u0628", cost: 20, source: "scroll", place: "\u062D\u0627\u0631\u0629 \u0623\u0648\u062A\u0634\u064A\u0647\u0627", power: 28, clan: "uchiha", desc: "\u0646\u0627\u0631 \u0645\u0646 \u0627\u0644\u0641\u0645. \u0645\u0634 \u0628\u064A\u062A\u0639\u0644\u0651\u0645 \u0645\u0646 \u0645\u0639\u0644\u0651\u0645 \u0641\u064A \u0627\u0644\u0623\u0643\u0627\u062F\u064A\u0645\u064A\u0629." },
@@ -36864,7 +36865,7 @@
       return `<div class="mrow ${locked ? "locked" : ""} ${running ? "running" : ""}" data-mi="${locked ? "" : i}">
       <div class="mrank">${m.rank}</div>
       <div class="jmain"><div class="jname">${m.title}</div>
-        <div class="jmeta">${m.place} \xB7 ${toAr(m.ryo)} \u0631\u064A\u0648 \xB7 ${toAr(m.xp)} \u062E\u0628\u0631\u0629</div></div>
+        <div class="jmeta">${m.place}${m.kind === "delivery" ? " \xB7 \u062A\u0648\u0635\u064A\u0644 \u0645\u0631\u062D\u0644\u062A\u064A\u0646" : ""} \xB7 ${toAr(m.ryo)} \u0631\u064A\u0648 \xB7 ${toAr(m.xp)} \u062E\u0628\u0631\u0629</div></div>
       <div class="jcost">${locked ? `\u0645\u062D\u062A\u0627\u062C \u0645\u0633\u062A\u0648\u0649 ${toAr(5)}` : running ? "\u0634\u063A\u0627\u0644\u0629" : done ? "\u062E\u0644\u0635\u062A\u0647\u0627" : "\u0627\u0642\u0628\u0644"}</div>
     </div>`;
     }).join("");
@@ -36925,10 +36926,22 @@
       toast("\u062E\u0644\u0635 \u0627\u0644\u0645\u0647\u0645\u0629 \u0627\u0644\u0644\u064A \u0641\u064A \u0625\u064A\u062F\u0643 \u0627\u0644\u0623\u0648\u0644");
       return;
     }
-    state2.activeMission = { i, title: m.title, place: m.place, target: m.target, ryo: m.ryo, xp: m.xp };
+    const twoStage = m.kind === "delivery";
+    state2.activeMission = {
+      i,
+      title: m.title,
+      place: m.place,
+      ryo: m.ryo,
+      xp: m.xp,
+      kind: m.kind || "reach",
+      stage: twoStage ? 1 : 0,
+      target: twoStage ? m.pickup : m.target,
+      finalTarget: m.target,
+      pickupPlace: m.pickupPlace || ""
+    };
     save();
-    spawnMissionMarker(m.target);
-    setObjective(`\u0645\u0647\u0645\u0629 ${m.rank} \xB7 ${m.title} \u2014 ${m.place}`);
+    spawnMissionMarker(state2.activeMission.target);
+    setObjective(twoStage ? `\u0645\u0647\u0645\u0629 ${m.rank} \xB7 ${m.title} \u2014 \u0627\u0633\u062A\u0644\u0645 \u0645\u0646 ${m.pickupPlace}` : `\u0645\u0647\u0645\u0629 ${m.rank} \xB7 ${m.title} \u2014 ${m.place}`);
     closeSheets();
     toast(`\u0642\u0628\u0644\u062A \u0627\u0644\u0645\u0647\u0645\u0629. \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u0628\u0631\u062A\u0642\u0627\u0644\u064A\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636`);
     renderMissionBoard();
@@ -36936,7 +36949,17 @@
   function tickMission() {
     const a = state2.activeMission;
     if (!a || !player || !a.target) return;
-    if (Math.hypot(a.target[0] - player.pos.x, a.target[1] - player.pos.z) < 2.6) completeMission();
+    if (Math.hypot(a.target[0] - player.pos.x, a.target[1] - player.pos.z) >= 2.6) return;
+    if (a.kind === "delivery" && a.stage === 1) {
+      a.stage = 2;
+      a.target = a.finalTarget;
+      save();
+      spawnMissionMarker(a.target);
+      setObjective(`\u0645\u0647\u0645\u0629 \xB7 ${a.title} \u2014 \u0648\u062F\u0651\u064A\u0647\u0627 ${a.place}`);
+      toast("\u062E\u062F\u062A \u0627\u0644\u0634\u062D\u0646\u0629. \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629 \u0641\u064A " + a.place);
+      return;
+    }
+    completeMission();
   }
   function completeMission() {
     const a = state2.activeMission;
@@ -36952,9 +36975,11 @@
     toast(`\u062E\u0644\u0635\u062A: ${a.title} \xB7 +${toAr(a.ryo)} \u0631\u064A\u0648 \xB7 +${toAr(a.xp)} \u062E\u0628\u0631\u0629`);
   }
   var MISSIONS = [
+    { rank: "D", title: "\u0634\u062D\u0646\u0629 \u062F\u0648\u0627 \u0644\u0644\u0645\u0633\u062A\u0634\u0641\u0649", place: "\u0627\u0644\u0645\u0633\u062A\u0634\u0641\u0649", kind: "delivery", pickup: [1.6, 6.6], target: [-8.4, 7], ryo: 380, xp: 130, pickupPlace: "\u062F\u0643\u0627\u0646 \u0627\u0644\u0639\u0637\u0627\u0631" },
     { rank: "D", title: "\u062A\u0648\u0635\u064A\u0644 \u0631\u0633\u0627\u0644\u0629 \u0644\u0645\u0632\u0631\u0639\u0629 \u0633\u0627\u0633\u0643\u064A", place: "\u0637\u0631\u064A\u0642 \u0627\u0644\u0642\u0631\u064A\u0629", ryo: 350, xp: 120, target: [1.6, 6.6] },
     { rank: "D", title: "\u062F\u0648\u0631\u064A\u0627\u062A \u0639\u0644\u0649 \u0633\u0648\u0631 \u0627\u0644\u0642\u0631\u064A\u0629", place: "\u0627\u0644\u0633\u0648\u0631 \u0627\u0644\u0634\u0631\u0642\u064A", ryo: 300, xp: 100, target: [8.6, -8] },
     { rank: "D", title: "\u0644\u0645\u0651 \u0627\u0644\u0642\u0637\u0637 \u0627\u0644\u0636\u0627\u064A\u0639\u0629", place: "\u0627\u0644\u062D\u0648\u0627\u0631\u064A", ryo: 250, xp: 90, target: [-8.4, 7] },
+    { rank: "D", title: "\u0623\u0643\u0644 \u0644\u0644\u0642\u0637\u0637 \u0627\u0644\u0636\u0627\u064A\u0639\u0629", place: "\u0627\u0644\u062D\u064A", kind: "delivery", pickup: [8.6, -8], target: [1.6, 6.6], ryo: 320, xp: 110, pickupPlace: "\u0628\u0633\u0637\u0629 \u0627\u0644\u0633\u0648\u0642" },
     { rank: "C", title: "\u062D\u0631\u0627\u0633\u0629 \u0642\u0627\u0641\u0644\u0629 \u062A\u062C\u0627\u0631\u064A\u0629", place: "\u0627\u0644\u0637\u0631\u064A\u0642 \u0627\u0644\u0635\u062D\u0631\u0627\u0648\u064A", ryo: 900, xp: 300 },
     { rank: "C", title: "\u062A\u0623\u0645\u064A\u0646 \u062C\u0633\u0631 \u0627\u0644\u0642\u0631\u064A\u0629", place: "\u0627\u0644\u0646\u0647\u0631", ryo: 1100, xp: 360 }
   ];
@@ -37010,13 +37035,29 @@
       const h = current.heading || 0;
       d = new Vector3(Math.sin(h), 0, Math.cos(h));
     }
+    const bolt = j && j.fx === "bolt";
     const g = new Group();
     g.position.set(player.pos.x + d.x * 0.8, 1.15, player.pos.z + d.z * 0.8);
     const core = new Mesh(
-      new SphereGeometry(0.24, 16, 12),
-      new MeshBasicMaterial({ color: 10351615, transparent: true, opacity: 0.95, depthWrite: false })
+      new SphereGeometry(bolt ? 0.3 : 0.24, 16, 12),
+      new MeshBasicMaterial({ color: bolt ? 15267583 : 10351615, transparent: true, opacity: 0.95, depthWrite: false })
     );
     g.add(core);
+    if (bolt) {
+      const bm = new MeshBasicMaterial({ color: 10475775, transparent: true, opacity: 0.95, depthWrite: false });
+      for (let i = 0; i < 7; i++) {
+        const a = i / 7 * Math.PI * 2 + 0.4;
+        const arm = new Mesh(new BoxGeometry(0.07, 0.07, 0.72 + i % 3 * 0.3), bm);
+        arm.position.set(Math.cos(a) * 0.42, Math.sin(a) * 0.3, 0);
+        arm.rotation.set(Math.sin(a) * 0.9, a, Math.cos(a) * 0.7);
+        g.add(arm);
+        g.userData.arms = g.userData.arms || [];
+        g.userData.arms.push(arm);
+      }
+      const flash = new PointLight(13626111, 20, 16, 2);
+      g.add(flash);
+      g.userData.flash = flash;
+    }
     const halo = new Mesh(
       new SphereGeometry(0.42, 16, 12),
       new MeshBasicMaterial({ color: 3526762, transparent: true, opacity: 0.38, depthWrite: false })
@@ -37029,17 +37070,23 @@
     ring.rotation.x = -Math.PI / 2;
     ring.position.y = -1.1;
     g.add(ring);
-    const light = new PointLight(10351615, 12, 11, 2);
-    g.add(light);
+    const light = bolt ? g.userData.flash || new PointLight(10351615, 12, 11, 2) : new PointLight(10351615, 12, 11, 2);
+    if (!bolt) g.add(light);
     current.scene.add(g);
-    fxList.push({ g, core, halo, ring, light, d, t: 0, life: 0.9 });
+    fxList.push({ g, core, halo, ring, light, d, t: 0, life: bolt ? 1.15 : 0.9, bolt });
   }
   function updateFx(dt) {
     for (let i = fxList.length - 1; i >= 0; i--) {
       const f = fxList[i];
       f.t += dt;
       const k = f.t / f.life;
-      f.g.position.addScaledVector(f.d, dt * 7.2);
+      f.g.position.addScaledVector(f.d, dt * (f.bolt ? 11 : 7.2));
+      if (f.bolt && f.g.userData.arms) {
+        f.g.userData.arms.forEach((arm, i2) => {
+          arm.rotation.z += dt * (6 + i2 * 1.7);
+          arm.scale.setScalar(1 + Math.sin(f.t * 34 + i2) * 0.28);
+        });
+      }
       f.core.scale.setScalar(1 + k * 2.6);
       f.halo.scale.setScalar(1 + k * 3.4);
       f.ring.scale.setScalar(1 + k * 5.5);
