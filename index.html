@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#05080a">
+<title>أكاديمية النينجا</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body data-screen="creator">
+<div id="stage"></div>
+<div id="boot"><div class="btitle">أكاديمية النينجا</div><div class="bring"><i></i></div><div class="btip">بنجهّز القرية…</div></div>
+<div id="rot"><div class="rotin"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#35d06a" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10 5.5h4"/></svg><div>لف الموبايل بالعرض<br><span>عشان تشوف اللعبة صح</span></div></div></div>
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<!-- ================= creator ================= -->
+<div class="screen" id="creator">
+  <div class="statusbar"><span class="mono">4:47</span><div class="sb-r"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="batt"><i></i></span></div></div>
+  <div class="appbar">
+    <div class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cfe4d4" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></div>
+    <div><div class="title">أنشئ شخصيتك</div><div class="sub">الخطوة ١ من ٢ · اختار نفسك</div></div>
+    <div class="spacer"></div>
+    <span class="badge orange">طلاب جدد</span>
+  </div>
+
+  <div class="turn-hint">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8fe3a9" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 1 2.3 5.6"/><path d="M4 19v-5h5"/></svg>
+    اسحب بإصبعك تلف الشخصية
+  </div>
+
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="field">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8ba394" stroke-width="2"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+      <input id="nameInput" value="هيرو" maxlength="14" aria-label="اسم الشخصية">
+      <span class="hint">تقدر تغيره بعدين</span>
+    </div>
+
+    <div class="label">العشيرة <b>· كل عشيرة ليها ميزة</b></div>
+    <div class="chips">
+      <button class="chip on" data-clan="uchiha" data-edge="شاكرا أقوى +١٠٪ وجتسو النار بيفتح من غير سكرول">أوتشيها</button>
+      <button class="chip" data-clan="hyuga" data-edge="إدراك حاد: بتشوف نقاط ضعف الخصم قبل الضربة">هيوغا</button>
+      <button class="chip" data-clan="nara" data-edge="ذكاء عالي: بتكسب خبرة أسرع +١٥٪">نارا</button>
+      <button class="chip" data-clan="inuzuka" data-edge="تتبع بالرائحة: بتلاقي المهمات المخفية">إينوزوكا</button>
+      <button class="chip" data-clan="none" data-edge="مرونة: تتعلم أي جتسو من غير شرط عشيرة">بلا عشيرة</button>
+    </div>
+    <div class="edge" id="clanEdge">شاكرا أقوى +١٠٪ وجتسو النار بيفتح من غير سكرول</div>
+
+    <div class="row" style="justify-content:space-between;margin-top:8px">
+      <div>
+        <div class="label" style="margin:0 0 6px">لون الشعر</div>
+        <div class="swatches">
+          <button class="sw on" data-hair="black" style="background:#16161c"></button>
+          <button class="sw" data-hair="brown" style="background:#3a2718"></button>
+          <button class="sw" data-hair="gold" style="background:#e0b451"></button>
+          <button class="sw" data-hair="red" style="background:#a8372c"></button>
+          <button class="sw" data-hair="white" style="background:#e6e6e9"></button>
+        </div>
+      </div>
+      <div>
+        <div class="label" style="margin:0 0 6px">لون الطقم</div>
+        <div class="swatches">
+          <button class="sw sq on" data-outfit="green" style="background:#1f6b3a"></button>
+          <button class="sw sq" data-outfit="navy" style="background:#2b3a52"></button>
+          <button class="sw sq" data-outfit="red" style="background:#6b1f1f"></button>
+          <button class="sw sq" data-outfit="purple" style="background:#4a2a6b"></button>
+          <button class="sw sq" data-outfit="orange" style="background:#b5641a"></button>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:14px"></div>
+    <button class="btn btn-primary" data-go="village">ادخل القرية
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#20130a" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ================= village ================= -->
+<div class="screen" id="village">
+  <div class="statusbar"><span class="mono">4:47</span><div class="sb-r"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="batt"><i></i></span></div></div>
+
+  <div class="hud">
+    <div class="hud-top">
+      <div class="avatar">
+        <svg width="42" height="42" viewBox="0 0 200 200">
+          <path d="M44 200c2-30 25-47 56-47s54 17 56 47z" fill="#2b8b4d"/>
+          <ellipse cx="100" cy="103" rx="41" ry="46" fill="#f0c9a2"/>
+          <path d="M61 101C57 66 74 47 100 47s43 19 39 54l-9-25-9 20-11-22-10 19-10-19-11 22-9-20z" fill="#17171b"/>
+          <ellipse cx="86" cy="108" rx="7" ry="8.5" fill="#fff"/><ellipse cx="114" cy="108" rx="7" ry="8.5" fill="#fff"/>
+          <circle cx="87" cy="109" r="4" fill="#1d6b3f"/><circle cx="113" cy="109" r="4" fill="#1d6b3f"/>
+          <path d="M92 126c4 4 12 4 16 0" stroke="#a4623f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div style="flex:1">
+        <div class="row" style="gap:6px">
+          <span id="hudName" style="font-size:15.5px;font-weight:800">هيرو</span>
+          <span class="badge green" id="hudRank">طالب أكاديمية</span>
+        </div>
+        <div class="row" style="gap:6px;margin-top:3px">
+          <span class="badge" id="hudClan" style="color:#8ba394;font-size:9px">أوتشيها</span>
+          <span id="hudLevel" style="font-size:10.5px;color:var(--muted);font-weight:700">المستوى ٣</span>
+          <div class="bar" style="width:58px;height:4px"><i id="hudXpBar" style="width:46%"></i></div>
+          <span class="mono" id="hudXp" style="font-size:9.5px;color:var(--dim)">٣٢٠/٧٠٠</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">
+        <div class="row" style="gap:5px;background:rgba(20,16,8,.85);border:1px solid #4a3016;border-radius:10px;padding:5px 9px">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffb057" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>
+          <span class="mono" id="hudRyo" style="font-size:12px;font-weight:800;color:#ffcf8a">١٬٢٤٠</span>
+        </div>
+        <span class="badge" id="todChip" style="font-size:9.5px;padding:3px 7px;color:#8fe3a9;border-color:#2b6b45">نهار</span>
+      </div>
+    </div>
+    <div class="bars">
+      <div style="flex:1"><div class="mini"><span>الصحة</span><span class="mono" id="hudHp" style="color:#8fe3a9">88/100</span></div><div class="bar"><i id="hudHpBar" style="width:88%"></i></div></div>
+      <div style="flex:1"><div class="mini"><span>الشاكرا</span><span class="mono" id="hudChakra" style="color:#ffb057">42/60</span></div><div class="bar chakra"><i id="hudChakraBar" style="width:70%"></i></div></div>
+    </div>
+  </div>
+
+  <!-- quick actions -->
+  <div class="quick">
+    <button class="qbtn" id="jutsuTab">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cfe4d4" stroke-width="1.9"><path d="M12 12c0-2.5 3.5-2.5 3.5-5a3.5 3.5 0 0 0-7 0c0 1.8 1.8 2.2 1.8 4"/><path d="M12 12c0 2.5-3.5 2.5-3.5 5a3.5 3.5 0 0 0 7 0c0-1.8-1.8-2.2-1.8-4"/></svg>
+      الجتسو
+    </button>
+    <button class="qbtn" data-go="creator">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cfe4d4" stroke-width="1.9"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>
+      الشخصية
+    </button>
+  </div>
+
+  <!-- joystick + action -->
+  <div id="joystick" class="joy"><div id="knob" class="knob"></div></div>
+  <button id="actionBtn" class="action">
+    <span id="actionLabel">اتكلم</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#20130a" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+
+  <div id="scrim" class="scrim"></div>
+
+  <!-- NPC sheet -->
+  <div id="npcSheet" class="sheet-panel">
+    <div class="handle"></div>
+    <div class="row" style="gap:11px">
+      <div class="avatar big" id="npcAvatar"></div>
+      <div style="flex:1">
+        <div id="npcName" class="ptitle">إيروكا أومينو</div>
+        <div id="npcRole" class="psub">معلّم الأكاديمية</div>
+      </div>
+      <button class="xbtn" data-close>✕</button>
+    </div>
+    <div id="npcLine" class="pline">"..."</div>
+    <div class="prow"><span class="plabel">الجتسو اللي بيعلّمها</span><span id="npcTrainCount" class="pmeta">٠ جلسات تدريب</span></div>
+    <div id="npcJutsu" class="jlist"></div>
+    <button id="trainBtn" class="btn btn-primary" style="margin-top:11px">اتدرّب معه</button>
+  </div>
+
+  <!-- hokage sheet -->
+  <div id="hokageSheet" class="sheet-panel">
+    <div class="handle"></div>
+    <div class="row" style="gap:11px">
+      <div class="hokage-face">
+        <svg width="46" height="46" viewBox="0 0 100 100">
+          <ellipse cx="50" cy="58" rx="26" ry="28" fill="#e8c39a"/>
+          <path d="M22 44c0-16 12-26 28-26s28 10 28 26c-6-8-14-12-28-12s-22 4-28 12z" fill="#d8d8dc"/>
+          <path d="M16 30h68l-6-10H22z" fill="#8f1d18"/>
+          <rect x="20" y="18" width="60" height="6" rx="2" fill="#6d1512"/>
+          <circle cx="40" cy="56" r="3" fill="#1b1b20"/><circle cx="60" cy="56" r="3" fill="#1b1b20"/>
+          <path d="M42 74c5 4 11 4 16 0" stroke="#a4623f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div style="flex:1">
+        <div class="ptitle">الهوكاجي التالت</div>
+        <div class="psub">هيروزن ساروتوبي · بيوزّع المهمات بنفسه</div>
+      </div>
+      <button class="xbtn" data-close>✕</button>
+    </div>
+    <div class="pline">"المهمات مش شغلانة، دي خدمة للقرية. ابدأ بالـD، ولما تثبت نفسك هفتحلك الـC."</div>
+    <div class="prow"><span class="plabel">لوحة المهمات</span><span class="pmeta">رتبتك: طالب أكاديمية · D متاح</span></div>
+    <div id="missionList" class="jlist"></div>
+  </div>
+
+  <!-- academy sheet -->
+  <div id="academySheet" class="sheet-panel">
+    <div class="handle"></div>
+    <div class="row"><div style="flex:1"><div class="ptitle">الأكاديمية</div><div class="psub">إيروكا سينساي · الفصل ١-أ</div></div>
+      <button class="xbtn" data-close>✕</button></div>
+    <div class="pline">الدرس التالي: المشي على الشجر. تعلّم تثبيت الشاكرا في قدميك.</div>
+    <div class="jlist">
+      <div class="jrow ok"><div class="jic">✓</div><div class="jmain"><div class="jname">التحكم بالشاكرا</div><div class="jmeta">مكتمل · مهارة: تحكم دقيق</div></div><div class="jcost">تم</div></div>
+      <div class="jrow ok"><div class="jic">✓</div><div class="jmain"><div class="jname">رمي الكوناي</div><div class="jmeta">مكتمل · مهارة: دقة الرمي</div></div><div class="jcost">تم</div></div>
+      <div class="jrow"><div class="jic">!</div><div class="jmain"><div class="jname">المشي على الشجر</div><div class="jmeta">الدرس الحالي · ٣ محاولات</div></div><div class="jcost">ابدأ</div></div>
+      <div class="jrow locked"><div class="jic">🔒</div><div class="jmain"><div class="jname">امتحان التخرج</div><div class="jmeta">مقفول · المستوى ٥</div></div><div class="jcost">—</div></div>
+    </div>
+  </div>
+
+  <!-- shop sheet -->
+  <div id="shopSheet" class="sheet-panel">
+    <div class="handle"></div>
+    <div class="row"><div style="flex:1"><div class="ptitle">السوق</div><div class="psub">أدوات ولفائف</div></div>
+      <button class="xbtn" data-close>✕</button></div>
+    <div class="jlist">
+      <div class="jrow"><div class="jic">🗡</div><div class="jmain"><div class="jname">كوناي ×٣</div><div class="jmeta">أداة رمي أساسية</div></div><div class="jcost">١٥٠</div></div>
+      <div class="jrow"><div class="jic">📜</div><div class="jmain"><div class="jname">سكرول فارغ</div><div class="jmeta">بتحتاجه لختم الجتسو</div></div><div class="jcost">٣٠٠</div></div>
+      <div class="jrow"><div class="jic">🍥</div><div class="jmain"><div class="jname">رامن إيتشيراكو</div><div class="jmeta">يرجّع ٢٠ شاكرا</div></div><div class="jcost">٨٠</div></div>
+    </div>
+  </div>
+
+  <!-- jutsu sheet -->
+  <div id="jutsuSheet" class="sheet-panel tall">
+    <div class="handle"></div>
+    <div class="row"><div style="flex:1"><div class="ptitle">الجتسو</div><div class="psub">من معلّم أو من سكرول في القرية</div></div>
+      <button class="xbtn" data-close>✕</button></div>
+    <div class="tabs">
+      <button class="tabj on" data-tabj="teacher">من المعلمين</button>
+      <button class="tabj" data-tabj="scroll">من السكرولات</button>
+    </div>
+    <div id="jTeacherWrap"><div id="jTeacher" class="jlist"></div></div>
+    <div id="jScrollWrap" style="display:none"><div id="jScroll" class="jlist"></div></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
