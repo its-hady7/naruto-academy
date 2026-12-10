@@ -44,13 +44,13 @@ body[data-screen="village"] #village{display:flex}
 .badge.green{color:#8fe3a9;border-color:#2b6b45;background:rgba(15,36,23,.8)}
 
 /* creator sheet */
-.sheet{margin-top:auto;background:linear-gradient(180deg,rgba(9,18,13,.94),rgba(5,10,7,.97));
+.sheet{margin-top:auto;max-height:calc(100% - 46px);overflow-y:auto;scrollbar-width:none;background:linear-gradient(180deg,rgba(9,18,13,.94),rgba(5,10,7,.97));
   border-top:1px solid #23402d;border-radius:22px 22px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));
   box-shadow:0 -20px 50px rgba(0,0,0,.6);backdrop-filter:blur(14px)}
 .handle{width:40px;height:4px;border-radius:9px;background:#2a4433;margin:0 auto 10px}
-.label{font-size:10.5px;font-weight:800;color:var(--dim);letter-spacing:.4px;margin:9px 0 7px;display:flex;align-items:center;gap:6px}
+.label{font-size:10.5px;font-weight:800;color:var(--dim);letter-spacing:.4px;margin:6px 0 6px;display:flex;align-items:center;gap:6px}
 .label b{color:var(--green)}
-.field{display:flex;align-items:center;gap:9px;height:44px;padding:0 13px;border-radius:13px;
+.field{display:flex;align-items:center;gap:9px;height:40px;padding:0 13px;border-radius:13px;
   background:rgba(11,21,15,.9);border:1px solid var(--line)}
 .field input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:Cairo;
   font-size:15px;font-weight:700;direction:rtl}
@@ -228,3 +228,5 @@ body[data-hud="off"] .sheet,body[data-hud="off"] .appbar,body[data-hud="off"] .t
   font-family:Cairo,sans-serif;font-size:11.5px;font-weight:700;color:#ffcf8a;z-index:60;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .objchip.on{display:flex}
 .objchip .odot{width:7px;height:7px;border-radius:50%;background:#ff8a1f;box-shadow:0 0 8px #ff8a1f;flex:none}
+
+.chip-s{padding:7px 11px;font-size:12.5px}

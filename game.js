@@ -24708,6 +24708,22 @@
     p.torso.rotation.z = -s * 0.04 * amount;
     p.headGroup.rotation.y = -s * 0.06;
   }
+  function run(p, phase) {
+    if (!p) return;
+    const s = Math.sin(phase);
+    const c = Math.cos(phase);
+    p.legL.rotation.x = s * 0.95;
+    p.legR.rotation.x = -s * 0.95;
+    p.armL.rotation.x = -s * 0.85;
+    p.armR.rotation.x = s * 0.85;
+    p.armL.rotation.z = 0.16;
+    p.armR.rotation.z = -0.16;
+    p.body.position.y = Math.abs(Math.sin(phase)) * 0.06;
+    p.body.rotation.x = 0.18;
+    p.body.rotation.y = s * 0.12;
+    p.torso.rotation.z = -s * 0.05;
+    p.headGroup.rotation.x = -0.12;
+  }
   function punch(p, k) {
     if (!p) return;
     const wind = Math.min(1, k / 0.3);
@@ -36038,7 +36054,7 @@
     rot(av, "hips", AX.z, c * 0.03 * amount);
     return Math.abs(Math.sin(phase)) * 0.035 * amount;
   }
-  function run(av, phase) {
+  function run2(av, phase) {
     reset(av);
     armsDown(av, 1.05);
     const s = Math.sin(phase);
@@ -36131,6 +36147,7 @@
     name: "\u0647\u064A\u0631\u0648",
     clan: "uchiha",
     hair: "black",
+    hairStyle: "spiky",
     outfit: "green",
     skin: "light",
     level: 3,
@@ -36329,7 +36346,7 @@
           const target = Math.atan2(player.dir.x, player.dir.z);
           avatar.rotation.y = lerpAngle(avatar.rotation.y, target, 1 - Math.exp(-dt * 12));
           if (rig) {
-            const bob = speed > 0.62 ? run(rig, t * 13) : walk2(rig, t * 8.5, Math.max(0.6, Math.min(1, speed / 0.6)));
+            const bob = speed > 0.62 ? run2(rig, t * 13) : walk2(rig, t * 8.5, Math.max(0.6, Math.min(1, speed / 0.6)));
             rig.root.position.y = bob;
           }
           this.heading = avatar.rotation.y;
@@ -36519,14 +36536,9 @@
     avatar.position.set(0, 0, D / 2 - 2.2);
     avatar.rotation.y = Math.PI;
     scene.add(avatar);
-    let rig = null;
-    onBase(() => {
-      rig = makeAvatar(lookFromState(state2));
-      if (rig) {
-        rig.root.scale.setScalar(0.92);
-        avatar.add(rig.root);
-      }
-    });
+    const hero = buildCharacter({ ...state2, headband: true });
+    avatar.add(hero.root);
+    const rig = hero;
     const camera = new PerspectiveCamera(60, 390 / 844, 0.1, 80);
     camera.position.set(0, 2.6, D / 2 + 1);
     camera.lookAt(0, 1.4, -2);
@@ -36561,11 +36573,13 @@
         const speed = player.speed;
         if (speed > 0.05) {
           avatar.rotation.y = lerpAngle(avatar.rotation.y, Math.atan2(player.dir.x, player.dir.z), 1 - Math.exp(-dt * 12));
-          if (rig) rig.root.position.y = speed > 0.62 ? run(rig, t * 13) : walk2(rig, t * 8.5, Math.max(0.55, Math.min(1, speed / 0.6)));
+          if (rig && rig.parts) {
+            if (speed > 0.62) run(rig.parts, t * 13);
+            else walk(rig.parts, t * 8.5, Math.max(0.55, Math.min(1, speed / 0.6)));
+          }
           this.heading = avatar.rotation.y;
-        } else if (rig) {
-          idle2(rig, t, 0.4);
-          rig.root.position.y = 0;
+        } else if (rig && rig.parts) {
+          idle(rig.parts, t, 0.4);
         }
         avatar.position.x = player.pos.x;
         avatar.position.z = player.pos.z;
@@ -36597,14 +36611,9 @@
     avatar.position.set(0, 0, 9);
     avatar.rotation.y = Math.PI;
     scene.add(avatar);
-    let rig = null;
-    onBase(() => {
-      rig = makeAvatar(lookFromState(state2));
-      if (rig) {
-        rig.root.scale.setScalar(0.92);
-        avatar.add(rig.root);
-      }
-    });
+    const hero = buildCharacter({ ...state2, headband: true });
+    avatar.add(hero.root);
+    const rig = hero;
     const camera = new PerspectiveCamera(60, 390 / 844, 0.1, 160);
     camera.position.set(0, 3.2, 15);
     camera.lookAt(0, 1.35, 4);
@@ -36627,18 +36636,13 @@
         if (speed > 0.05 || this.forceWalk) {
           const target = Math.atan2(player.dir.x, player.dir.z);
           avatar.rotation.y = lerpAngle(avatar.rotation.y, target, 1 - Math.exp(-dt * 12));
-          let bob = 0;
-          if (rig) {
-            if (speed > 0.62) bob = run(rig, t * 13);
-            else bob = walk2(rig, t * 8.5, Math.max(0.55, Math.min(1, speed / 0.6)));
+          if (rig && rig.parts) {
+            if (speed > 0.62) run(rig.parts, t * 13);
+            else walk(rig.parts, t * 8.5, Math.max(0.55, Math.min(1, speed / 0.6)));
           }
-          if (rig) rig.root.position.y = bob;
           this.heading = avatar.rotation.y;
         } else {
-          if (rig) {
-            idle2(rig, t, 0.4);
-            rig.root.position.y = 0;
-          }
+          if (rig && rig.parts) idle(rig.parts, t, 0.4);
         }
         avatar.position.x = player.pos.x;
         avatar.position.z = player.pos.z;
@@ -37180,6 +37184,22 @@
         btn.classList.add("on");
         state2.hair = btn.dataset.hair;
         if (current && current.applyLook) current.applyLook();
+        rebuild();
+      });
+    });
+    document.querySelectorAll("[data-style]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-style]").forEach((b) => b.classList.remove("on"));
+        btn.classList.add("on");
+        state2.hairStyle = btn.dataset.style;
+        rebuild();
+      });
+    });
+    document.querySelectorAll("[data-skin]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-skin]").forEach((b) => b.classList.remove("on"));
+        btn.classList.add("on");
+        state2.skin = btn.dataset.skin;
         rebuild();
       });
     });
