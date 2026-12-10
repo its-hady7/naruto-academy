@@ -285,3 +285,14 @@ body[data-screen="field"] #fightBars{top:126px;padding:0 18px}
 body[data-screen="field"] #fightBars .fb{max-width:38%}
 body[data-screen="field"] .hud-top{opacity:.92}
 body[data-screen="field"] .hud .bars{display:none}
+
+/* ---------- the toast must never sit on a sheet button ---------- */
+body.sheet-open .toast{top:calc(10px + env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-14px)}
+body.sheet-open .toast.show{transform:translate(-50%,0)}
+
+/* ---------- 844x390: the xp numbers were colliding with the chakra bar ---------- */
+@media (max-height:430px){
+  #hudXp,#hudXpBar{display:none}
+  .bars{margin-top:6px}
+  #village .hud-top .row{row-gap:2px}
+}
