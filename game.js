@@ -25472,6 +25472,13 @@
   function fbm(x, y) {
     return vnoise(x, y) * 0.55 + vnoise(x * 2.1 + 5.2, y * 2.1 + 1.3) * 0.3 + vnoise(x * 4.3 + 9.1, y * 4.3 + 7.7) * 0.15;
   }
+  function fieldHeight(x, z) {
+    const r = Math.hypot(x, z);
+    const relief = Math.min(1, Math.max(0, (r - 16) / 40));
+    const n = fbm(x * 0.045, z * 0.045);
+    const n2 = fbm(x * 0.16 + 20, z * 0.16 - 11);
+    return (n - 0.5) * 7 * relief + (n2 - 0.5) * 1.2 * relief;
+  }
   function buildField(scene) {
     const SIZE = 320, SEG = 150;
     const geo = new PlaneGeometry(SIZE, SIZE, SEG, SEG);
@@ -36121,9 +36128,11 @@
           idle2(rig, t, 0.3);
           rig.root.position.y = 0;
         }
+        const gy = fieldHeight(player.pos.x, player.pos.z);
         avatar.position.x = player.pos.x;
         avatar.position.z = player.pos.z;
-        aura.position.set(player.pos.x, 0, player.pos.z);
+        avatar.position.y = gy;
+        aura.position.set(player.pos.x, gy, player.pos.z);
         aura.userData.tick(t);
         this.camYaw = lerpAngle(this.camYaw, this.heading, 1 - Math.exp(-dt * 3.2));
         const fx = Math.sin(this.camYaw);
@@ -36136,39 +36145,39 @@
         const threeq = /:threeq/.test(location.hash);
         if (face) {
           aura.visible = false;
-          const want = new Vector3(player.pos.x + fx * 0.62 + rx * 0.07, 1.47, player.pos.z + fz * 0.62 + rz * 0.07);
+          const want = new Vector3(player.pos.x + fx * 0.62 + rx * 0.07, gy + 1.47, player.pos.z + fz * 0.62 + rz * 0.07);
           if (this.t < 0.12) camera.position.copy(want);
           else camera.position.lerp(want, 1 - Math.exp(-dt * 6));
-          camera.lookAt(player.pos.x, 1.45, player.pos.z);
+          camera.lookAt(player.pos.x, gy + 1.45, player.pos.z);
           return;
         }
         if (/:bust/.test(location.hash)) {
-          const want = new Vector3(player.pos.x + fx * 1.15 + rx * 0.22, 1.44, player.pos.z + fz * 1.15 + rz * 0.22);
+          const want = new Vector3(player.pos.x + fx * 1.15 + rx * 0.22, gy + 1.44, player.pos.z + fz * 1.15 + rz * 0.22);
           if (this.t < 0.12) camera.position.copy(want);
           else camera.position.lerp(want, 1 - Math.exp(-dt * 6));
-          camera.lookAt(player.pos.x, 1.3, player.pos.z);
+          camera.lookAt(player.pos.x, gy + 1.3, player.pos.z);
           return;
         }
         if (threeq) {
-          const want = new Vector3(player.pos.x + fx * 1.5 + rx * 1.05, 1.48, player.pos.z + fz * 1.5 + rz * 1.05);
+          const want = new Vector3(player.pos.x + fx * 1.5 + rx * 1.05, gy + 1.48, player.pos.z + fz * 1.5 + rz * 1.05);
           if (this.t < 0.12) camera.position.copy(want);
           else camera.position.lerp(want, 1 - Math.exp(-dt * 6));
-          camera.lookAt(player.pos.x, 1.24, player.pos.z);
+          camera.lookAt(player.pos.x, gy + 1.24, player.pos.z);
           return;
         }
         const dist = close ? 1.55 : 2.35;
         const height = close ? 1.45 : 1.7;
-        const desired = front ? new Vector3(player.pos.x + fx * 1.85 + rx * 0.42, 1.32, player.pos.z + fz * 1.85 + rz * 0.42) : new Vector3(
+        const desired = front ? new Vector3(player.pos.x + fx * 1.85 + rx * 0.42, gy + 1.32, player.pos.z + fz * 1.85 + rz * 0.42) : new Vector3(
           player.pos.x - fx * dist + rx * (close ? 0.34 : 0.55),
-          height,
+          gy + height,
           player.pos.z - fz * dist + rz * (close ? 0.34 : 0.55)
         );
         if (this.t < 0.12) camera.position.copy(desired);
         else camera.position.lerp(desired, 1 - Math.exp(-dt * 5));
         if (front || close) {
-          camera.lookAt(player.pos.x, 1.15, player.pos.z);
+          camera.lookAt(player.pos.x, gy + 1.15, player.pos.z);
         } else {
-          camera.lookAt(player.pos.x + fx * 4.2 + rx * 0.26, 1.1, player.pos.z + fz * 4.2 + rz * 0.26);
+          camera.lookAt(player.pos.x + fx * 4.2 + rx * 0.26, gy + 1.1, player.pos.z + fz * 4.2 + rz * 0.26);
         }
         if (foeRig) {
           idle2(foeRig, t + 1.7, 1.1);
