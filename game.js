@@ -26059,6 +26059,7 @@
         overlay.bind(mesh.skeleton, mesh.bindMatrix);
         overlay.frustumCulled = false;
         overlay.castShadow = true;
+        overlay.userData.group = key;
         overlay.position.copy(mesh.position);
         overlay.quaternion.copy(mesh.quaternion);
         overlay.scale.copy(mesh.scale);
@@ -26115,6 +26116,90 @@
       const wrap = new Mesh(cyl(0.037, 0.042, 0.048, 10), new MeshToonMaterial({ color: 1711396, gradientMap: toonGradient() }));
       wrap.position.set(foot.x, foot.y + 0.03, foot.z);
       add(piece(wrap, 1.08), bone);
+    });
+    return made;
+  }
+  function addJacket(container, bones) {
+    const orange = 15698463, dark = 2369069;
+    const toon = (c) => new MeshToonMaterial({ color: c, gradientMap: toonGradient() });
+    const made = [];
+    const V = (x, y, z) => new Vector3(x, y, z);
+    const cyl = (rt, rb, h, seg = 14, open = false) => new CylinderGeometry(rt, rb, h, seg, 1, open);
+    const place = (mesh, boneName, worldPos, worldQuat, edge = 1.06) => {
+      const b = bones[boneName];
+      if (!b) return null;
+      container.updateMatrixWorld(true);
+      b.updateWorldMatrix(true, false);
+      const world = new Matrix4().compose(
+        worldPos,
+        worldQuat || new Quaternion(),
+        new Vector3(1, 1, 1)
+      );
+      const local = new Matrix4().copy(b.matrixWorld).invert().multiply(world);
+      const g = new Group();
+      g.matrixAutoUpdate = false;
+      g.matrix.copy(local);
+      mesh.castShadow = true;
+      g.add(mesh);
+      const o = new Mesh(mesh.geometry, new MeshBasicMaterial({ color: 1184278, side: BackSide }));
+      o.scale.setScalar(edge);
+      o.raycast = () => {
+      };
+      g.add(o);
+      b.add(g);
+      made.push(g);
+      return g;
+    };
+    const wp = (n) => bones[n] ? bones[n].getWorldPosition(V(0, 0, 0)) : null;
+    const chest = wp("J_Bip_C_Chest");
+    const spine = wp("J_Bip_C_Spine");
+    const neck = wp("J_Bip_C_Neck");
+    const headP = wp("J_Bip_C_Head");
+    const FRONT = V(0, 0, -1);
+    if (chest && spine) {
+      const h = Math.max(0.34, (chest.y - spine.y) * 3.4);
+      const placket = new Mesh(new BoxGeometry(0.034, h * 0.8, 0.014), toon(dark));
+      place(placket, "J_Bip_C_Chest", V(chest.x, chest.y - h * 0.12, chest.z + FRONT.z * 0.108));
+      [-1, 1].forEach((side) => {
+        const cap = new Mesh(new SphereGeometry(0.064, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), toon(orange));
+        cap.scale.set(1, 0.82, 0.95);
+        place(
+          cap,
+          side < 0 ? "J_Bip_L_Shoulder" : "J_Bip_R_Shoulder",
+          V(chest.x + side * 0.142, chest.y + 0.05, chest.z)
+        );
+      });
+    }
+    if (neck && headP) {
+      const neckToHead = Math.max(0.06, headP.y - neck.y);
+      const ch = neckToHead * 0.62;
+      const collar = new Mesh(cyl(0.066, 0.078, ch, 16, true), toon(dark));
+      collar.scale.set(1, 1, 0.92);
+      place(collar, "J_Bip_C_Neck", V(neck.x, neck.y + ch * 0.3, neck.z), null, 1.05);
+      const lip = new Mesh(cyl(0.063, 0.063, 0.012, 16, true), toon(10242566));
+      lip.scale.set(1, 1, 0.92);
+      place(lip, "J_Bip_C_Neck", V(neck.x, neck.y + ch * 0.58, neck.z), null, 1.04);
+    }
+    [
+      ["L", "J_Bip_L_UpperArm", "J_Bip_L_LowerArm", "J_Bip_L_Hand"],
+      ["R", "J_Bip_R_UpperArm", "J_Bip_R_LowerArm", "J_Bip_R_Hand"]
+    ].forEach(([, up, lo, hn]) => {
+      const u = wp(up), l = wp(lo), w = wp(hn);
+      if (!u || !l || !w) return;
+      const segs = [[up, u, l, 0.078, 0.068, 1.1], [lo, l, w, 0.068, 0.058, 1.03]];
+      segs.forEach(([bone, a, b, r0, r1, k]) => {
+        const dir = new Vector3().subVectors(b, a);
+        const len = dir.length() * k;
+        dir.normalize();
+        const q = new Quaternion().setFromUnitVectors(V(0, 1, 0), dir);
+        const mid = a.clone().addScaledVector(dir, len * (bone === up ? 0.44 : 0.5));
+        const sleeve = new Mesh(cyl(r0, r1, len, 12), toon(orange));
+        place(sleeve, bone, mid, q, 1.07);
+      });
+      const dirL = new Vector3().subVectors(w, l).normalize();
+      const cuff = new Mesh(cyl(0.062, 0.062, 0.032, 12, true), toon(dark));
+      const qc = new Quaternion().setFromUnitVectors(V(0, 1, 0), dirL);
+      place(cuff, lo, l.clone().addScaledVector(dirL, l.distanceTo(w) * 0.97), qc, 1.09);
     });
     return made;
   }
@@ -36059,8 +36144,9 @@
         rig.root.traverse((o) => {
           if (o.isMesh && o.material && (o.material.name || "").includes("Accessory")) o.visible = false;
         });
-        addOutfitOverlay(rig.root, { push: 6e-3 });
+        addOutfitOverlay(rig.root, { push: 0.013 });
         addOutfitDetails(avatar, rig.bones);
+        addJacket(avatar, rig.bones);
         swapFace(rig);
         const em = state2.vrm && state2.vrm.expressionManager;
         if (em) {
