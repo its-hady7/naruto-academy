@@ -281,5 +281,7 @@ body[data-screen="field"] #fightPad{display:block}
 .fbtn.guard{border-color:#3a5a72;color:#bfe0f2}
 body[data-screen="field"] #arenaBtn{display:none}
 body[data-screen="field"] .quick{display:none}
-body[data-screen="field"] #fightBars{top:104px}
+body[data-screen="field"] #fightBars{top:126px;padding:0 18px}
+body[data-screen="field"] #fightBars .fb{max-width:38%}
+body[data-screen="field"] .hud-top{opacity:.92}
 body[data-screen="field"] .hud .bars{display:none}
