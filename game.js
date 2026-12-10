@@ -36445,10 +36445,15 @@
           missionMarker.userData.core.position.y = 1.35 + Math.sin(t * 2.2) * 0.12;
         }
         tickMission();
+        updateFx(dt);
         world.castNpcs.forEach((n) => {
           if (!n.parts) return;
           castIdle(n.spec.id, n.parts, t + n.spec.pos[0]);
         });
+        if (state2.chakra < state2.chakraMax) {
+          state2.chakra = Math.min(state2.chakraMax, state2.chakra + dt * 0.9);
+          applyHud();
+        }
         state2.tod = (state2.tod + dt / 420) % 1;
         const day = Math.max(0, Math.sin(state2.tod * Math.PI * 2 - Math.PI / 2) * 0.5 + 0.5);
         lights.dir.intensity = 1.1 + day * 1.9;
@@ -36747,12 +36752,15 @@
       const who = CAST.find((c) => c.id === j.teacher);
       const learned = !!state2.learned[id];
       const trained = state2.training[j.teacher] || 0;
-      return `<div class="jrow ${learned ? "ok" : ""}">
+      return `<div class="jrow ${learned ? "ok" : ""}" ${learned ? `data-cast="${id}"` : ""}>
       <div class="jic">${learned ? "\u2713" : "\u{1F464}"}</div>
       <div class="jmain"><div class="jname">${j.name}</div>
-        <div class="jmeta">\u0645\u0646 ${who.short} \xB7 ${learned ? "\u0627\u062A\u0639\u0644\u0645\u062A\u0647\u0627" : `${toAr(Math.min(trained, j.req))}/${toAr(j.req)} \u062A\u062F\u0631\u064A\u0628`}</div></div>
+        <div class="jmeta">\u0645\u0646 ${who.short} \xB7 ${learned ? "\u0627\u0636\u063A\u0637 \u0639\u0634\u0627\u0646 \u062A\u0633\u062A\u062E\u062F\u0645\u0647\u0627" : `${toAr(Math.min(trained, j.req))}/${toAr(j.req)} \u062A\u062F\u0631\u064A\u0628`}</div></div>
       <div class="jcost">${toAr(j.cost)}</div></div>`;
     }).join("");
+    el("jTeacher").querySelectorAll("[data-cast]").forEach((row) => {
+      row.addEventListener("click", () => castJutsu(row.dataset.cast));
+    });
     el("jScroll").innerHTML = scrolls.map(([id, j]) => {
       const learned = !!state2.learned[id];
       return `<div class="jrow ${learned ? "ok" : ""}">
@@ -36762,6 +36770,75 @@
       <div class="jcost">${toAr(j.cost)}</div></div>`;
     }).join("");
     showSheet("jutsuSheet");
+  }
+  var fxList = [];
+  function spawnJutsuFx(j) {
+    if (!current || !current.scene || !player) return;
+    let d = player.dir && player.dir.lengthSq() > 0.01 ? player.dir.clone().normalize() : null;
+    if (!d) {
+      const h = current.heading || 0;
+      d = new Vector3(Math.sin(h), 0, Math.cos(h));
+    }
+    const g = new Group();
+    g.position.set(player.pos.x + d.x * 0.8, 1.15, player.pos.z + d.z * 0.8);
+    const core = new Mesh(
+      new SphereGeometry(0.24, 16, 12),
+      new MeshBasicMaterial({ color: 10351615, transparent: true, opacity: 0.95, depthWrite: false })
+    );
+    g.add(core);
+    const halo = new Mesh(
+      new SphereGeometry(0.42, 16, 12),
+      new MeshBasicMaterial({ color: 3526762, transparent: true, opacity: 0.38, depthWrite: false })
+    );
+    g.add(halo);
+    const ring = new Mesh(
+      new TorusGeometry(0.36, 0.055, 8, 30),
+      new MeshBasicMaterial({ color: 10483400, transparent: true, opacity: 0.9, depthWrite: false })
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = -1.1;
+    g.add(ring);
+    const light = new PointLight(10351615, 12, 11, 2);
+    g.add(light);
+    current.scene.add(g);
+    fxList.push({ g, core, halo, ring, light, d, t: 0, life: 0.9 });
+  }
+  function updateFx(dt) {
+    for (let i = fxList.length - 1; i >= 0; i--) {
+      const f = fxList[i];
+      f.t += dt;
+      const k = f.t / f.life;
+      f.g.position.addScaledVector(f.d, dt * 7.2);
+      f.core.scale.setScalar(1 + k * 2.6);
+      f.halo.scale.setScalar(1 + k * 3.4);
+      f.ring.scale.setScalar(1 + k * 5.5);
+      f.ring.material.opacity = 0.9 * (1 - k);
+      f.core.material.opacity = 0.95 * (1 - k * 0.85);
+      f.halo.material.opacity = 0.38 * (1 - k);
+      f.light.intensity = 12 * (1 - k);
+      if (k >= 1) {
+        if (current && current.scene) current.scene.remove(f.g);
+        fxList.splice(i, 1);
+      }
+    }
+  }
+  function castJutsu(id) {
+    const j = JUTSU[id];
+    if (!j) return;
+    if (!state2.learned[id]) {
+      toast("\u0627\u0644\u062C\u062A\u0633\u0648 \u062F\u064A \u0645\u0634 \u0645\u062A\u0639\u0644\u0645\u0629");
+      return;
+    }
+    if (state2.chakra < j.cost) {
+      toast("\u0627\u0644\u0634\u0627\u0643\u0631\u0627 \u0645\u0634 \u0643\u0641\u0627\u064A\u0629\u060C \u0627\u0633\u062A\u0646\u0649 \u0634\u0648\u064A\u0629");
+      return;
+    }
+    state2.chakra -= j.cost;
+    save();
+    applyHud();
+    closeSheets();
+    spawnJutsuFx(j);
+    toast(`${j.name}!`);
   }
   var keys = /* @__PURE__ */ new Set();
   window.addEventListener("keydown", (e) => keys.add(e.key.toLowerCase()));
@@ -36971,6 +37048,11 @@
     window.__tp = (x, z) => {
       if (player) player.pos.set(x, 0, z);
     };
+    window.__learn = (id) => {
+      state2.learned[id] = "teacher";
+      save();
+    };
+    window.__cast = (id) => castJutsu(id);
     window.__colliders = () => current && current.world ? current.world.colliders : [];
     if (/nohud/.test(hash)) document.body.dataset.hud = "off";
     resize();
