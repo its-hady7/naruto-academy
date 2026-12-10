@@ -25232,11 +25232,17 @@
     g.add(board);
     return g;
   }
+  var SCROLLS = [
+    { jutsu: "bunshin", label: "\u0646\u0633\u062E\u0629 \u0627\u0644\u0638\u0644", pos: [9.8, -7] },
+    { jutsu: "chakra_sphere", label: "\u0643\u0631\u0629 \u0627\u0644\u0634\u0627\u0643\u0631\u0627", pos: [-8, 6] },
+    { jutsu: "shadow_seal", label: "\u062E\u062A\u0645 \u0627\u0644\u0638\u0644", pos: [2.6, 5.6] }
+  ];
   function buildVillage(scene) {
     const colliders = [];
     const villagers = [];
     const castNpcs = [];
     const interactables = [];
+    const scrollPickups = [];
     const ground = new Mesh(new CircleGeometry(48, 64), mat(C.grass));
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
@@ -25455,7 +25461,31 @@
     interactables.push({ id: "academy", kind: "place", pos: new Vector3(-9.2, 0, -8.6), radius: 3.2, label: "\u0627\u062F\u062E\u0644 \u0627\u0644\u0623\u0643\u0627\u062F\u064A\u0645\u064A\u0629" });
     interactables.push({ id: "training", kind: "place", pos: new Vector3(14.5, 0, 5), radius: 4, label: "\u0633\u0627\u062D\u0629 \u0627\u0644\u062A\u062F\u0631\u064A\u0628" });
     interactables.push({ id: "shop", kind: "place", pos: new Vector3(7.4, 0, -1.2), radius: 2.8, label: "\u0627\u0644\u0633\u0648\u0642" });
-    return { colliders, villagers, castNpcs, interactables };
+    SCROLLS.forEach((sc) => {
+      const g = new Group();
+      const paper = new Mesh(new CylinderGeometry(0.11, 0.11, 0.44, 12), toonMat(15260864));
+      paper.rotation.z = Math.PI / 2;
+      g.add(paper);
+      for (const sx of [1, -1]) {
+        const cap = new Mesh(new CylinderGeometry(0.125, 0.125, 0.05, 12), toonMat(9059114));
+        cap.rotation.z = Math.PI / 2;
+        cap.position.x = sx * 0.23;
+        g.add(cap);
+      }
+      const glow = new Mesh(
+        new RingGeometry(0.4, 0.5, 24),
+        new MeshBasicMaterial({ color: 16761963, transparent: true, opacity: 0.55, side: DoubleSide, depthWrite: false })
+      );
+      glow.rotation.x = -Math.PI / 2;
+      glow.position.y = -0.62;
+      g.add(glow);
+      g.position.set(sc.pos[0], 0.66, sc.pos[1]);
+      g.userData.baseY = 0.66;
+      scene.add(g);
+      interactables.push({ id: `scroll_${sc.jutsu}`, kind: "scroll", pos: new Vector3(sc.pos[0], 0, sc.pos[1]), radius: 2.2, label: `\u062E\u062F \u0627\u0644\u0633\u0643\u0631\u0648\u0644: ${sc.label}`, jutsu: sc.jutsu, obj: g });
+    });
+    scrollPickups.push(...SCROLLS);
+    return { colliders, villagers, castNpcs, interactables, scrolls: scrollPickups };
   }
   function treeVariant(h = 1, leafColor = 5147196) {
     const g = new Group();
@@ -36669,6 +36699,11 @@
           if (!n.parts) return;
           castIdle(n.spec.id, n.parts, t + n.spec.pos[0]);
         });
+        world.interactables.forEach((it, i) => {
+          if (it.kind !== "scroll" || !it.obj) return;
+          it.obj.position.y = (it.obj.userData.baseY || 0.66) + Math.sin(t * 1.8 + i) * 0.07;
+          it.obj.rotation.y = t * 0.9;
+        });
         if (state2.chakra < state2.chakraMax) {
           state2.chakra = Math.min(state2.chakraMax, state2.chakra + dt * 0.9);
           applyHud();
@@ -36821,6 +36856,25 @@
   function openPlace(id) {
     if (id === "hokage") {
       openHokageBoard();
+      return;
+    }
+    if (id.indexOf("scroll_") === 0) {
+      const w = current && current.world;
+      const it = w && w.interactables.find((x) => x.id === id);
+      if (!it || !it.jutsu) return;
+      const j = JUTSU[it.jutsu];
+      if (!j) return;
+      if (state2.learned[it.jutsu]) {
+        toast("\u0627\u0644\u0633\u0643\u0631\u0648\u0644 \u062F\u0647 \u062E\u062F\u062A\u0647 \u0642\u0628\u0644 \u0643\u062F\u0647");
+        return;
+      }
+      state2.learned[it.jutsu] = "scroll";
+      state2.xp = Math.min(state2.xpMax, state2.xp + 40);
+      save();
+      applyHud();
+      if (it.obj && it.obj.parent) it.obj.parent.remove(it.obj);
+      w.interactables = w.interactables.filter((x) => x.id !== id);
+      toast(`\u0644\u0642\u064A\u062A \u0633\u0643\u0631\u0648\u0644 ${j.name}! \u0628\u0642\u062A \u0645\u0639\u0627\u0643`);
       return;
     }
     if (id === "academy") {
