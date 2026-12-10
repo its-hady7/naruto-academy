@@ -253,7 +253,10 @@ body[data-rotnudge="off"] #rotnudge{display:none!important}
   .hud{padding:8px 10px 0}
   .hud-top{flex-wrap:wrap;row-gap:6px;max-width:100%}
   .hud-top .row{flex-wrap:wrap;row-gap:3px;max-width:100%}
-  .bars{flex-basis:100%;width:100%;max-width:100%;gap:8px}
+  .bars{flex-basis:100%;width:100%;max-width:100%;gap:8px;padding:0 2px}
+  .mini{gap:6px}
+  .mini span{max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hud-top{overflow:hidden}
   .mini{font-size:9.5px}
   .hud-top #hudXp{font-size:10px}
   .bars{max-width:100%;margin-top:6px}
