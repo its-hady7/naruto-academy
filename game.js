@@ -24375,7 +24375,45 @@
       scar: opts.scar
     }));
     const hairGroup = buildHair(hair, style);
+    if (opts.hairScale) hairGroup.scale.setScalar(opts.hairScale);
+    if (opts.hairTilt) hairGroup.rotation.set(opts.hairTilt[0] || 0, opts.hairTilt[1] || 0, opts.hairTilt[2] || 0);
     headGroup.add(hairGroup);
+    if (opts.highCollar) {
+      const col = new Mesh(new CylinderGeometry(0.082, 0.075, 0.13, 16, 1, true), mClothDark);
+      col.position.set(0, 0.02, 0);
+      headGroup.add(col);
+      const rim = new Mesh(new TorusGeometry(0.082, 9e-3, 6, 18), mCloth);
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = 0.082;
+      headGroup.add(rim);
+    }
+    if (opts.kageHat) {
+      const hat = new Group();
+      const brim = new Mesh(new CylinderGeometry(0.2, 0.21, 0.022, 22), toonMat(15921382));
+      hat.add(brim);
+      const cone = new Mesh(new ConeGeometry(0.155, 0.24, 20), toonMat(11942446));
+      cone.position.y = 0.13;
+      hat.add(cone);
+      const bandM = new Mesh(new CylinderGeometry(0.162, 0.162, 0.05, 20), toonMat(15921382));
+      bandM.position.y = 0.06;
+      hat.add(bandM);
+      const mark = new Mesh(
+        new PlaneGeometry(0.07, 0.07),
+        new MeshBasicMaterial({ map: makeCanvasTexture(96, 96, (c) => {
+          c.clearRect(0, 0, 96, 96);
+          c.fillStyle = "#b63a2e";
+          c.font = "bold 74px Cairo, sans-serif";
+          c.textAlign = "center";
+          c.textBaseline = "middle";
+          c.fillText("\u706B", 48, 52);
+        }), transparent: true })
+      );
+      mark.position.set(0, 0.06, 0.164);
+      hat.add(mark);
+      hat.position.y = 0.145;
+      hat.rotation.z = 0.04;
+      headGroup.add(hat);
+    }
     let band = null;
     if (opts.headband) {
       band = new Group();
@@ -24413,6 +24451,11 @@
         tail.position.set(sx * 0.085, 0.014, -0.086);
         tail.rotation.set(0.28, sx * 0.22, sx * 0.34);
         band.add(tail);
+      }
+      if (opts.bandTilt) {
+        band.rotation.z = opts.bandTilt;
+        band.position.y = 0.012;
+        band.rotation.x = -0.06;
       }
       headGroup.add(band);
     }
@@ -24527,7 +24570,7 @@
       name: "\u0647\u064A\u0631\u0648\u0632\u0646 \u0633\u0627\u0631\u0627\u062A\u0648\u0628\u064A",
       role: "\u0627\u0644\u0647\u0648\u0643\u0627\u062C\u064A \u0627\u0644\u062B\u0627\u0644\u062B",
       short: "\u0627\u0644\u0647\u0648\u0643\u0627\u062C\u064A",
-      look: { hair: "white", hairStyle: "short", outfit: "red", skin: "light", headband: false },
+      look: { hair: "white", hairStyle: "bowl", outfit: "red", skin: "light", headband: false, hairScale: 1, kageHat: true },
       pos: [3.4, -8.4],
       face: -0.4,
       line: "\u0627\u0644\u0645\u0647\u0645\u0627\u062A \u0645\u0634 \u0634\u063A\u0644\u0629\u060C \u062F\u064A \u062E\u062F\u0645\u0629 \u0644\u0644\u0642\u0631\u064A\u0629. \u0627\u0628\u062F\u0623 \u0628\u0627\u0644\u0640 D\u060C \u0648\u0644\u0645\u0627 \u062A\u062B\u0628\u062A \u0646\u0641\u0633\u0643 \u0647\u0641\u062A\u062D\u0644\u0643 \u0627\u0644\u0640 C.",
@@ -24538,7 +24581,7 @@
       name: "\u0625\u064A\u0631\u0648\u0643\u0627 \u0623\u0648\u0645\u064A\u0646\u0648",
       role: "\u0645\u0639\u0644\u0651\u0645 \u0627\u0644\u0623\u0643\u0627\u062F\u064A\u0645\u064A\u0629",
       short: "\u0625\u064A\u0631\u0648\u0643\u0627",
-      look: { hair: "brown", hairStyle: "spiky", outfit: "navy", skin: "tan", scar: true, headband: true },
+      look: { hair: "brown", hairStyle: "spiky", outfit: "navy", skin: "tan", scar: true, headband: true, hairScale: 1.05 },
       pos: [-11.4, -3.6],
       face: 2.2,
       line: "\u0627\u0644\u0623\u0643\u0627\u062F\u064A\u0645\u064A\u0629 \u0645\u0634 \u0627\u0645\u062A\u062D\u0627\u0646 \u0648\u0627\u062D\u062F\u060C \u062F\u064A \u062A\u062F\u0631\u064A\u0628 \u0643\u0644 \u064A\u0648\u0645. \u0627\u0628\u0642\u0649 \u0647\u0646\u0627 \u0648\u0627\u062A\u0639\u0644\u0645.",
@@ -24549,7 +24592,7 @@
       name: "\u0646\u0627\u0631\u0648\u062A\u0648 \u0623\u0648\u0632\u0648\u0645\u0627\u0643\u064A",
       role: "\u0632\u0645\u064A\u0644 \xB7 \u0645\u0634\u0627\u063A\u0628 \u0627\u0644\u062F\u0641\u0639\u0629",
       short: "\u0646\u0627\u0631\u0648\u062A\u0648",
-      look: { hair: "gold", hairStyle: "spiky", outfit: "orange", skin: "light", whiskers: true, headband: true },
+      look: { hair: "gold", hairStyle: "spiky", outfit: "orange", skin: "light", whiskers: true, headband: true, hairScale: 1.22, hairTilt: [-0.12, 0, 0] },
       pos: [5.2, 1.6],
       face: -2.3,
       line: "\u0647\u062A\u0642\u062F\u0651\u0631 \u062A\u0628\u0642\u0649 \u0647\u0648\u0643\u0627\u062C\u064A\u061F \u0623\u0646\u0627 \u0647\u0628\u0642\u0649 \u0647\u0648\u0643\u0627\u062C\u064A! \u0627\u062A\u062D\u062F\u0627\u0643 \u0641\u064A \u062A\u062F\u0631\u064A\u0628.",
@@ -24560,7 +24603,7 @@
       name: "\u0633\u0627\u0633\u0643\u064A \u0623\u0648\u062A\u0634\u064A\u0647\u0627",
       role: "\u0632\u0645\u064A\u0644 \xB7 \u0627\u0644\u0623\u0648\u0644 \u0639\u0644\u0649 \u0627\u0644\u062F\u0641\u0639\u0629",
       short: "\u0633\u0627\u0633\u0643\u064A",
-      look: { hair: "black", hairStyle: "spiky", outfit: "navy", skin: "light", headband: true },
+      look: { hair: "black", hairStyle: "spiky", outfit: "navy", skin: "light", headband: true, hairScale: 1.14, hairTilt: [0.1, 0, 0], highCollar: true },
       pos: [11.2, 0.4],
       face: -1.9,
       line: "\u0645\u0634 \u0643\u0644 \u062D\u0627\u062C\u0629 \u0628\u062A\u062A\u0639\u0644\u0651\u0645 \u0645\u0646 \u0645\u0639\u0644\u0651\u0645. \u0628\u0639\u0636 \u0627\u0644\u062D\u0627\u062C\u0627\u062A \u0628\u062A\u0644\u0627\u0642\u064A\u0647\u0627 \u0644\u0648\u062D\u062F\u0643.",
@@ -24571,7 +24614,7 @@
       name: "\u0633\u0627\u0643\u0648\u0631\u0627 \u0647\u0627\u0631\u0648\u0646\u0648",
       role: "\u0632\u0645\u064A\u0644\u0629 \xB7 \u062A\u062D\u0643\u0645 \u0634\u0627\u0643\u0631\u0627 \u062F\u0642\u064A\u0642",
       short: "\u0633\u0627\u0643\u0648\u0631\u0627",
-      look: { hair: "pink", hairStyle: "long", outfit: "red", skin: "light", headband: true },
+      look: { hair: "pink", hairStyle: "long", outfit: "red", skin: "light", headband: true, hairScale: 1.08 },
       pos: [-11.4, -5.2],
       face: 1.4,
       line: "\u0644\u0648 \u0631\u0643\u0651\u0632\u062A \u0634\u0627\u0643\u0631\u0627\u0643 \u0641\u064A \u0625\u064A\u062F\u0643 \u0645\u0634 \u0647\u062A\u062A\u0628\u0647\u062F\u0644 \u0641\u064A \u0627\u0644\u062A\u0645\u0631\u064A\u0646 \u0632\u064A \u0646\u0627\u0631\u0648\u062A\u0648.",
@@ -24582,7 +24625,7 @@
       name: "\u0634\u064A\u0643\u0627\u0645\u0627\u0631\u0648 \u0646\u0627\u0631\u0627",
       role: "\u0632\u0645\u064A\u0644 \xB7 \u0623\u0630\u0643\u0649 \u0648\u0627\u062D\u062F \u0641\u064A \u0627\u0644\u062F\u0641\u0639\u0629",
       short: "\u0634\u064A\u0643\u0627\u0645\u0627\u0631\u0648",
-      look: { hair: "black", hairStyle: "long", outfit: "green", skin: "tan", headband: true },
+      look: { hair: "black", hairStyle: "long", outfit: "green", skin: "tan", headband: true, hairScale: 1.02 },
       pos: [-13.2, 3.4],
       face: 0.4,
       line: "\u0643\u0644 \u062D\u0627\u062C\u0629 \u0644\u064A\u0647\u0627 \u062E\u0637\u0629. \u062D\u062A\u0649 \u0627\u0644\u062E\u0646\u0627\u0642. \u0628\u0633 \u0645\u0634 \u062F\u0644\u0648\u0642\u062A\u064A\u060C \u0623\u0646\u0627 \u062A\u0639\u0628\u0627\u0646.",
@@ -24593,7 +24636,7 @@
       name: "\u0647\u064A\u0646\u0627\u062A\u0627 \u0647\u064A\u0648\u063A\u0627",
       role: "\u0632\u0645\u064A\u0644\u0629 \xB7 \u0639\u064A\u0646 \u0627\u0644\u0647\u064A\u0648\u063A\u0627",
       short: "\u0647\u064A\u0646\u0627\u062A\u0627",
-      look: { hair: "navy", hairStyle: "long", outfit: "purple", skin: "light", headband: true },
+      look: { hair: "navy", hairStyle: "long", outfit: "purple", skin: "light", headband: true, hairScale: 1.06 },
       pos: [-5.4, -6.4],
       face: 1.1,
       line: "\u0623\u0646\u0627... \u0628\u0634\u0648\u0641 \u0627\u0644\u0634\u0627\u0643\u0631\u0627 \u0628\u062A\u0627\u0639\u062A\u0643 \u0648\u0647\u064A \u0628\u062A\u062A\u062D\u0631\u0643. \u0644\u0648 \u0631\u0643\u0651\u0632\u062A \u0647\u062A\u0634\u0648\u0641\u0647\u0627 \u0643\u0645\u0627\u0646.",
@@ -24604,7 +24647,7 @@
       name: "\u0631\u0648\u0643 \u0644\u064A",
       role: "\u0645\u062F\u0631\u0651\u0628 \u0627\u0644\u062A\u0627\u064A\u062C\u062A\u0633\u0648",
       short: "\u0631\u0648\u0643 \u0644\u064A",
-      look: { hair: "black", hairStyle: "bowl", outfit: "green", skin: "tan", headband: true },
+      look: { hair: "black", hairStyle: "bowl", outfit: "green", skin: "tan", headband: true, hairScale: 1.04 },
       pos: [14.4, 3],
       face: -2.9,
       line: "\u0645\u0641\u064A\u0634 \u062C\u062A\u0633\u0648 \u064A\u0639\u0648\u0651\u0636 \u0639\u0646 \u0645\u064A\u0629 \u0636\u0631\u0628\u0629 \u0643\u0644 \u064A\u0648\u0645! \u062A\u0639\u0627\u0644 \u0646\u062F\u0631\u0628.",
@@ -24615,7 +24658,7 @@
       name: "\u0643\u0627\u0643\u0627\u0634\u064A \u0647\u0627\u062A\u0627\u0643\u064A",
       role: "\u062C\u0648\u0646\u064A\u0646 \xB7 \u0642\u0627\u0626\u062F \u0627\u0644\u0641\u0631\u0642",
       short: "\u0643\u0627\u0643\u0627\u0634\u064A",
-      look: { hair: "silver", hairStyle: "spiky", outfit: "navy", skin: "light", mask: true, headband: true },
+      look: { hair: "silver", hairStyle: "spiky", outfit: "navy", skin: "light", mask: true, headband: true, hairScale: 1.26, hairTilt: [-0.2, 0, 0.12], bandTilt: 0.22 },
       pos: [7.6, -6.2],
       face: -2,
       line: "\u0627\u0644\u0644\u064A \u0628\u064A\u062A\u0639\u0644\u0645 \u0645\u0646 \u0643\u062A\u0627\u0628 \u0648\u0627\u062D\u062F \u0628\u064A\u0641\u0636\u0644 \u0646\u0633\u062E\u0629 \u0645\u0646 \u0627\u0644\u0643\u062A\u0627\u0628. \u0627\u0644\u0634\u0627\u0643\u0631\u0627 \u0628\u062A\u0627\u0639\u062A\u0643 \u0627\u0646\u062A.",
@@ -36364,6 +36407,39 @@
       }
     };
   }
+  function buildLineupScene() {
+    const scene = new Scene();
+    scene.background = skyTexture();
+    const lights = baseLights(scene, { key: 16774358, keyIntensity: 2.6 });
+    const floor = new Mesh(new CircleGeometry(9, 36), new MeshToonMaterial({ color: 9416306, gradientMap: null }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+    const list = CAST.slice(0, 9);
+    list.forEach((spec, i) => {
+      const built = buildCharacter({ ...spec.look, headband: spec.look.headband !== false });
+      const g = built.root;
+      const n = list.length;
+      g.position.set((i - (n - 1) / 2) * 1.15, 0, 0);
+      g.rotation.y = 0;
+      scene.add(g);
+    });
+    const camera = new PerspectiveCamera(38, 390 / 844, 0.1, 60);
+    camera.position.set(0, 1.35, 7.4);
+    camera.lookAt(0, 1.02, 0);
+    return {
+      scene,
+      camera,
+      lights,
+      world: { colliders: [], interactables: [] },
+      heading: 0,
+      camYaw: 0,
+      t: 0,
+      tick(t) {
+        this.t = t;
+      }
+    };
+  }
   function buildAcademyScene() {
     const scene = new Scene();
     scene.background = skyTexture();
@@ -36611,7 +36687,7 @@
   function setScreen(name) {
     state2.screen = name;
     document.body.dataset.screen = name;
-    current = name === "creator" ? buildCreatorScene() : name === "field" ? buildFieldScene() : name === "academy" ? buildAcademyScene() : buildVillageScene();
+    current = name === "creator" ? buildCreatorScene() : name === "field" ? buildFieldScene() : name === "lineup" ? buildLineupScene() : name === "academy" ? buildAcademyScene() : buildVillageScene();
     document.body.dataset.screen = name === "academy" ? "village" : name;
     if (name === "village" || name === "field" || name === "academy") {
       player = { pos: new Vector3(0, 0, 0), dir: new Vector3(0, 0, -1), speed: 0 };
@@ -37192,7 +37268,7 @@
     const [screen, ...rest] = hash.split(":");
     setupUi();
     setupJoystick();
-    setScreen(screen === "field" ? "field" : screen === "village" ? "village" : screen === "academy" ? "academy" : "creator");
+    setScreen(screen === "field" ? "field" : screen === "village" ? "village" : screen === "academy" ? "academy" : screen === "lineup" ? "lineup" : "creator");
     window.__dbg = () => current && current.dbg ? current.dbg() : "no dbg";
     window.__acceptMission = acceptMission;
     window.__state = () => state2;
