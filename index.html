@@ -148,8 +148,27 @@
   </div>
   <div id="objective" class="objchip"><span class="odot"></span><span id="objectiveText"></span></div>
 
+  <!-- arena pad: only in the fight -->
+  <div id="fightPad">
+    <div id="fightBars">
+      <div class="fb"><span>هيرو</span><div class="fbar"><i id="fhpA" style="width:100%"></i></div></div>
+      <div class="fb"><span>الخصم</span><div class="fbar foe"><i id="fhpB" style="width:100%"></i></div></div>
+    </div>
+    <div class="fbtns">
+      <button class="fbtn" id="fAtk">ضرب</button>
+      <button class="fbtn" id="fLau">رفع</button>
+      <button class="fbtn" id="fSub">استبدال</button>
+      <button class="fbtn ult" id="fUlt">التيميت</button>
+      <button class="fbtn guard" id="fGuard">صد</button>
+    </div>
+  </div>
+
   <!-- quick actions -->
   <div class="quick">
+    <button class="qbtn" id="arenaBtn" style="display:none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffb057" stroke-width="2"><path d="M4 20l7-7M20 4l-7 7"/><path d="M14 4h6v6"/><path d="M10 20H4v-6"/></svg>
+      معركة
+    </button>
     <button class="qbtn" id="jutsuTab">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cfe4d4" stroke-width="1.9"><path d="M12 12c0-2.5 3.5-2.5 3.5-5a3.5 3.5 0 0 0-7 0c0 1.8 1.8 2.2 1.8 4"/><path d="M12 12c0 2.5-3.5 2.5-3.5 5a3.5 3.5 0 0 0 7 0c0-1.8-1.8-2.2-1.8-4"/></svg>
       الجتسو

@@ -263,3 +263,23 @@ body[data-rotnudge="off"] #rotnudge{display:none!important}
   #boot .btitle{font-size:19px}
   .toast{bottom:calc(150px + env(safe-area-inset-bottom));font-size:11px}
 }
+
+/* ---------- arena: fight pad, bars, entry */
+#fightPad{display:none;position:absolute;inset:0;pointer-events:none;z-index:55}
+body[data-screen="field"] #fightPad{display:block}
+#fightBars{position:absolute;top:96px;left:0;right:0;display:flex;gap:12px;justify-content:center;padding:0 14px}
+#fightBars .fb{flex:1;max-width:240px;font-family:Cairo,sans-serif;font-size:10px;font-weight:800;color:#cfe4d4}
+#fightBars .fb>span{display:block;margin-bottom:3px}
+.fbar{height:8px;border-radius:99px;background:rgba(12,20,15,.9);border:1px solid #26402f;overflow:hidden}
+.fbar>i{display:block;height:100%;background:linear-gradient(90deg,#35d06a,#8fe3a9);transition:width .12s linear}
+.fbar.foe>i{background:linear-gradient(90deg,#c8472f,#ff8a6a)}
+.fbtns{position:absolute;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px;pointer-events:auto}
+.fbtn{font-family:Cairo,sans-serif;font-size:12.5px;font-weight:800;color:#e9f6ec;background:rgba(14,26,19,.94);
+  border:1px solid #2f7d4c;border-radius:12px;padding:9px 16px;min-width:86px}
+.fbtn:active{background:#1d3b28}
+.fbtn.ult{border-color:#7a4a12;color:#ffcf8a}
+.fbtn.guard{border-color:#3a5a72;color:#bfe0f2}
+body[data-screen="field"] #arenaBtn{display:none}
+body[data-screen="field"] .quick{display:none}
+body[data-screen="field"] #fightBars{top:104px}
+body[data-screen="field"] .hud .bars{display:none}
