@@ -36754,7 +36754,6 @@
       return;
     }
     if (id === "academy_board") {
-      el("missionList");
       showSheet("academySheet");
       return;
     }
