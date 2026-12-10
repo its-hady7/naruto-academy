@@ -36364,6 +36364,144 @@
       }
     };
   }
+  function buildAcademyScene() {
+    const scene = new Scene();
+    scene.background = skyTexture();
+    scene.fog = new FogExp2(14280430, 0.018);
+    const lights = baseLights(scene, { key: 16773330, keyIntensity: 2.1 });
+    const W = 13, D = 11, wallH = 4.2;
+    const toon = (c) => new MeshToonMaterial({ color: c, gradientMap: null });
+    const floor = new Mesh(new BoxGeometry(W, 0.2, D), toon(12687976));
+    floor.position.y = -0.1;
+    floor.receiveShadow = true;
+    scene.add(floor);
+    const wall = (w, h, d, x, y, z, col = 15852486) => {
+      const m = new Mesh(new BoxGeometry(w, h, d), toon(col));
+      m.position.set(x, y, z);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      scene.add(m);
+      return m;
+    };
+    wall(W, wallH, 0.4, 0, wallH / 2, -D / 2);
+    wall(0.4, wallH, D, -W / 2, wallH / 2, 0);
+    wall(0.4, wallH, D, W / 2, wallH / 2, 0);
+    wall(4.6, wallH, 0.4, -4.2, wallH / 2, D / 2);
+    wall(4.6, wallH, 0.4, 4.2, wallH / 2, D / 2);
+    wall(3.8, 1.1, 0.4, 0, wallH - 0.55, D / 2);
+    const ceiling = new Mesh(new BoxGeometry(W, 0.2, D), toon(15260866));
+    ceiling.position.y = wallH;
+    scene.add(ceiling);
+    const board = new Mesh(new BoxGeometry(6.4, 2.5, 0.12), toon(2046766));
+    board.position.set(0, 2.35, -D / 2 + 0.3);
+    scene.add(board);
+    const ledge = new Mesh(new BoxGeometry(6.6, 0.12, 0.3), toon(9071166));
+    ledge.position.set(0, 1.06, -D / 2 + 0.42);
+    scene.add(ledge);
+    const chalk = new Mesh(new BoxGeometry(1.5, 0.08, 0.08), toon(15266792));
+    chalk.position.set(-1.4, 1.9, -D / 2 + 0.38);
+    scene.add(chalk);
+    const chalk2 = new Mesh(new BoxGeometry(2.4, 0.07, 0.08), toon(15266792));
+    chalk2.position.set(0.9, 1.6, -D / 2 + 0.38);
+    scene.add(chalk2);
+    [-1, 1].forEach((side) => {
+      [-2.4, 1.4].forEach((z) => {
+        const frameM = new Mesh(new BoxGeometry(0.16, 1.8, 2.5), toon(8215093));
+        frameM.position.set(side * (W / 2 - 0.3), 2.5, z);
+        scene.add(frameM);
+        const pane = new Mesh(new BoxGeometry(0.08, 1.45, 2.1), toon(12575989));
+        pane.position.set(side * (W / 2 - 0.42), 2.5, z);
+        scene.add(pane);
+      });
+    });
+    const deskTop = toon(11106623);
+    const deskLeg = toon(7162408);
+    const rows = [-1.4, 0.9, 3.2];
+    [-2.6, 0, 2.6].forEach((x) => {
+      rows.forEach((z) => {
+        const top = new Mesh(new BoxGeometry(1.5, 0.1, 0.75), deskTop);
+        top.position.set(x, 0.72, z);
+        top.castShadow = true;
+        scene.add(top);
+        [[-0.6, -0.28], [0.6, -0.28], [-0.6, 0.28], [0.6, 0.28]].forEach(([dx, dz]) => {
+          const leg = new Mesh(new BoxGeometry(0.08, 0.72, 0.08), deskLeg);
+          leg.position.set(x + dx, 0.36, z + dz);
+          scene.add(leg);
+        });
+      });
+    });
+    const podium = new Mesh(new BoxGeometry(2.2, 0.95, 0.9), toon(9068339));
+    podium.position.set(0, 0.48, -D / 2 + 1.9);
+    podium.castShadow = true;
+    scene.add(podium);
+    [[-4.2, 3.1, 1.6], [4.2, 3.1, 1.6], [0, 3.2, -3.2]].forEach(([x, y, z]) => {
+      const l = new PointLight(16767392, 6, 12, 2);
+      l.position.set(x, y, z);
+      scene.add(l);
+    });
+    const avatar = new Group();
+    avatar.position.set(0, 0, D / 2 - 2.2);
+    avatar.rotation.y = Math.PI;
+    scene.add(avatar);
+    let rig = null;
+    onBase(() => {
+      rig = makeAvatar(lookFromState(state2));
+      if (rig) {
+        rig.root.scale.setScalar(0.92);
+        avatar.add(rig.root);
+      }
+    });
+    const camera = new PerspectiveCamera(60, 390 / 844, 0.1, 80);
+    camera.position.set(0, 2.6, D / 2 + 1);
+    camera.lookAt(0, 1.4, -2);
+    const half = 0.55;
+    const colliders = [
+      { minX: -W / 2, maxX: W / 2, minZ: -D / 2 - 1, maxZ: -D / 2 + half },
+      { minX: -W / 2 - 1, maxX: -W / 2 + half, minZ: -D / 2, maxZ: D / 2 },
+      { minX: W / 2 - half, maxX: W / 2 + 1, minZ: -D / 2, maxZ: D / 2 },
+      { minX: -W / 2, maxX: -1.9, minZ: D / 2 - half, maxZ: D / 2 + 1 },
+      { minX: 1.9, maxX: W / 2, minZ: D / 2 - half, maxZ: D / 2 + 1 },
+      { minX: -1.2, maxX: 1.2, minZ: -D / 2 + 1.4, maxZ: -D / 2 + 2.5 }
+    ];
+    const interactables = [
+      { id: "academy_exit", kind: "place", pos: new Vector3(0, 0, D / 2 - 0.9), radius: 1.3, label: "\u0627\u0637\u0644\u0639 \u0645\u0646 \u0627\u0644\u0623\u0643\u0627\u062F\u064A\u0645\u064A\u0629" },
+      { id: "academy_board", kind: "place", pos: new Vector3(0, 0, -D / 2 + 1.6), radius: 2.6, label: "\u0628\u0635 \u0639\u0644\u0649 \u0627\u0644\u0633\u0628\u0648\u0631\u0629" }
+    ];
+    return {
+      scene,
+      camera,
+      avatar,
+      lights,
+      interactables,
+      world: { colliders, interactables, villagers: [], castNpcs: [] },
+      get rig() {
+        return rig;
+      },
+      heading: Math.PI,
+      camYaw: Math.PI,
+      t: 0,
+      tick(t, dt) {
+        this.t = t;
+        const speed = player.speed;
+        if (speed > 0.05) {
+          avatar.rotation.y = lerpAngle(avatar.rotation.y, Math.atan2(player.dir.x, player.dir.z), 1 - Math.exp(-dt * 12));
+          if (rig) rig.root.position.y = speed > 0.62 ? run(rig, t * 13) : walk2(rig, t * 8.5, Math.max(0.55, Math.min(1, speed / 0.6)));
+          this.heading = avatar.rotation.y;
+        } else if (rig) {
+          idle2(rig, t, 0.4);
+          rig.root.position.y = 0;
+        }
+        avatar.position.x = player.pos.x;
+        avatar.position.z = player.pos.z;
+        this.camYaw = lerpAngle(this.camYaw, this.heading, 1 - Math.exp(-dt * 2.2));
+        const fx = Math.sin(this.camYaw);
+        const fz = Math.cos(this.camYaw);
+        camera.position.lerp(new Vector3(player.pos.x - fx * 4.1, 2.5, player.pos.z - fz * 4.1), 1 - Math.exp(-dt * 4));
+        camera.lookAt(player.pos.x + fx * 3.2, 1.5, player.pos.z + fz * 3.2);
+        updateFx(dt);
+      }
+    };
+  }
   function buildVillageScene() {
     const scene = new Scene();
     scene.background = skyTexture();
@@ -36473,10 +36611,12 @@
   function setScreen(name) {
     state2.screen = name;
     document.body.dataset.screen = name;
-    current = name === "creator" ? buildCreatorScene() : name === "field" ? buildFieldScene() : buildVillageScene();
-    if (name === "village" || name === "field") {
+    current = name === "creator" ? buildCreatorScene() : name === "field" ? buildFieldScene() : name === "academy" ? buildAcademyScene() : buildVillageScene();
+    document.body.dataset.screen = name === "academy" ? "village" : name;
+    if (name === "village" || name === "field" || name === "academy") {
       player = { pos: new Vector3(0, 0, 0), dir: new Vector3(0, 0, -1), speed: 0 };
       if (name === "village") player.pos.set(0, 0, 9);
+      if (name === "academy") player.pos.set(0, 0, 2.4);
       applyHud();
     }
     resize();
@@ -36514,7 +36654,7 @@
   var actionBtn = () => el("actionBtn");
   var actionLabel = () => el("actionLabel");
   function updateNear() {
-    if (!current || state2.screen !== "village") return;
+    if (!current || state2.screen !== "village" && state2.screen !== "academy") return;
     let best = null;
     let bestD = Infinity;
     current.world.interactables.forEach((it) => {
@@ -36603,6 +36743,18 @@
       return;
     }
     if (id === "academy") {
+      setScreen("academy");
+      toast("\u062F\u062E\u0644\u062A \u0641\u0635\u0644 \u0627\u0644\u0623\u0643\u0627\u062F\u064A\u0645\u064A\u0629");
+      return;
+    }
+    if (id === "academy_exit") {
+      setScreen("village");
+      player.pos.set(-9.2, 0, -6.4);
+      toast("\u0631\u062C\u0639\u062A \u0627\u0644\u0634\u0627\u0631\u0639");
+      return;
+    }
+    if (id === "academy_board") {
+      el("missionList");
       showSheet("academySheet");
       return;
     }
@@ -37025,7 +37177,7 @@
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.getElapsedTime();
     if (current) {
-      if (state2.screen === "village" || state2.screen === "field") {
+      if (state2.screen === "village" || state2.screen === "field" || state2.screen === "academy") {
         updatePlayer(dt);
         current.tick(t, dt);
       } else {
@@ -37040,7 +37192,7 @@
     const [screen, ...rest] = hash.split(":");
     setupUi();
     setupJoystick();
-    setScreen(screen === "field" ? "field" : screen === "village" ? "village" : "creator");
+    setScreen(screen === "field" ? "field" : screen === "village" ? "village" : screen === "academy" ? "academy" : "creator");
     window.__dbg = () => current && current.dbg ? current.dbg() : "no dbg";
     window.__acceptMission = acceptMission;
     window.__state = () => state2;
