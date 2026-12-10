@@ -24539,8 +24539,8 @@
       role: "\u0645\u0639\u0644\u0651\u0645 \u0627\u0644\u0623\u0643\u0627\u062F\u064A\u0645\u064A\u0629",
       short: "\u0625\u064A\u0631\u0648\u0643\u0627",
       look: { hair: "brown", hairStyle: "spiky", outfit: "navy", skin: "tan", scar: true, headband: true },
-      pos: [-8.4, -7.2],
-      face: 2.5,
+      pos: [-11.4, -3.6],
+      face: 2.2,
       line: "\u0627\u0644\u0623\u0643\u0627\u062F\u064A\u0645\u064A\u0629 \u0645\u0634 \u0627\u0645\u062A\u062D\u0627\u0646 \u0648\u0627\u062D\u062F\u060C \u062F\u064A \u062A\u062F\u0631\u064A\u0628 \u0643\u0644 \u064A\u0648\u0645. \u0627\u0628\u0642\u0649 \u0647\u0646\u0627 \u0648\u0627\u062A\u0639\u0644\u0645.",
       teaches: ["henge", "kawari"]
     },
