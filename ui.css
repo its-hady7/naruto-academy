@@ -197,16 +197,7 @@ body[data-hud="off"] body[data-hud="off"] .sheet,body[data-hud="off"] .appbar,bo
 #boot .btip{font-family:Cairo,sans-serif;font-size:12.5px;color:#8ba394}
 #boot .bring{width:44px;height:44px;border-radius:50%;border:3px solid #1d2b22;border-top-color:#35d06a;animation:bspin .9s linear infinite}
 @keyframes bspin{to{transform:rotate(360deg)}}
-/* portrait nudge: a small pill he can close, never a gate */
-#rotnudge{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));
-  z-index:70;align-items:center;gap:8px;background:rgba(10,20,14,.94);border:1px solid #2f7d4c;border-radius:999px;
-  padding:7px 8px 7px 12px;font-family:Cairo,sans-serif;font-size:11px;font-weight:700;color:#c8ffdb;
-  max-width:92vw;pointer-events:auto}
-#rotnudge.show{display:flex}
-#rotnudge button{background:#1b2a20;border:none;color:#8fe3a9;width:22px;height:22px;border-radius:50%;
-  font-size:11px;font-weight:800;line-height:1;flex:none}
-body[data-orient="portrait"] #rotnudge{display:flex}
-body[data-rotnudge="off"] #rotnudge{display:none!important}
+
 
 /* shipped landscape layout */
 .statusbar{display:none!important}
